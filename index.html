@@ -61,6 +61,20 @@
     .lbl{font-size:.6rem}.rem{font-size:.68rem}
     .step{gap:2px}.sb{width:17px;height:17px;font-size:.75rem}.step .n{min-width:9px;font-size:.75rem}
   }
+  /* unified site additions */
+  .entr{position:relative}
+  .entrance{position:absolute;left:calc(50% + 8px);top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;letter-spacing:.35em;font-size:.78rem;color:var(--muted);pointer-events:none;white-space:nowrap}
+  .cc .c2{flex:2}.cc .c6{flex:6}
+  .c2 .step{gap:3px}
+  select:disabled{background:#f1ebe7;color:var(--muted)}
+  @media (max-width:520px){
+    .inner .gapf{display:block;flex:0 0 16px}
+    .cc{flex-wrap:wrap}
+    .cc .c6{flex:1 1 100%;order:-1}
+    .cc .c2{flex:1 1 calc(50% - 2px)}
+    .sb{width:15px;height:15px;font-size:.7rem}.step .n{min-width:8px}
+    .entrance{left:calc(50% + 7px);font-size:.62rem}
+  }
   .spacer{visibility:hidden}
   .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.9rem}
   .legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--line);vertical-align:-3px;margin-right:6px}
@@ -92,53 +106,37 @@
     <p class="hint">Please make sure this number is active and can be contacted.</p>
     <input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
 
-    <label for="qty">Quantity of Participants</label>
-    <select id="qty">
-      <option value="" selected disabled>Select</option>
-      <option value="1">1</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-      <option value="4">4</option>
-      <option value="5">5</option>
-      <option value="6">6</option>
-      <option value="7">7</option>
-      <option value="8">8</option>
-      <option value="9">9</option>
-      <option value="10">10</option>
-    </select>
-    <div class="warn">Maximum 10 seats per registration. If you bring a child aged 6 or above, they need their own seat, so please book 1 more.</div>
-
     <label for="cat">Attendee Category</label>
     <select id="cat">
       <option value="" selected disabled>Select</option>
-      <option>Friends</option>
+      <option>Family</option>
+      <option>Lecturer</option>
+      <option>VIP</option>
+      <option>Sponsor &amp; Media Partner</option>
       <option>General Public</option>
     </select>
 
-    <label for="src">Where did you get information about this event?</label>
-    <select id="src">
+    <label for="qty">Quantity of Participants</label>
+    <p class="hint" id="maxhint">Please select your attendee category first.</p>
+    <select id="qty" disabled>
       <option value="" selected disabled>Select</option>
-      <option>University</option>
-      <option>Friend</option>
-      <option>Social Media</option>
-      <option>Other</option>
     </select>
+    <div class="warn">Children aged 1&ndash;12 years are not allowed to enter.</div>
 
-    <label>Choose your seating area</label>
-    <p class="hint">Use + and − to choose how many seats you want in each area. You can combine areas. Seating inside an area is not numbered. Greyed-out areas are full or unavailable.</p>
+    <label>Choose your seats</label>
+    <p class="hint">Use + and &minus; to choose how many seats you want in each area. You can combine areas. Seating inside an area is not numbered. Greyed-out areas are full or unavailable for your category.</p>
     <div class="map">
       <div class="stage">STAGE</div>
       <div class="pub">A</div>
       <div id="blocks"></div>
       <div class="legend">
         <span><i style="background:#fff"></i>Available</span>
-        <span><i style="background:var(--wine)"></i>Your choice</span>
-        <span><i style="background:var(--taken)"></i>Full</span>
-        <span><i style="background:var(--blocked);border-style:dashed"></i>Unavailable</span>
+        <span><i style="background:#fff;border:2px solid var(--wine)"></i>Selected</span>
+        <span><i style="background:var(--blocked);border-style:dashed"></i>Full / unavailable</span>
         <span><i style="background:#8c3a52;border-radius:50%"></i>Stairs</span>
       </div>
     </div>
-    <p id="summary">No seats selected</p>
+    <p id="summary">Please select your attendee category first</p>
     <p id="msg" role="status"></p>
     <button class="go" id="go" type="submit">Register</button>
   </form>
@@ -156,28 +154,36 @@
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbwwktNIwqDSUdICYUHWRZrD-EBhDb708IbsALDBcxfPwpAWY8R2oLXhQPSpsjDeIOFquw/exec";
 
-/* Capacity per block (people). Must match Code.gs.
-   OPEN_ROWS = rows people can book. All other rows are shown greyed out. */
+/* ---- Seat setup (must match Code.gs) ---- */
 const ROWS = ["B","C","D","E","F","G","H","I","J","K","L"];
-const OPEN_ROWS = ["H","I","J","K","L"];
-const INNER_ROWS = ["F","G","H","I"];   // rows with 2 extra small blocks (2 seats each) near the middle
+const INNER_ROWS = ["F","G","H","I"];     // 2 small blocks (2 seats each) near the middle
 const CAP = {};
 ROWS.forEach(r => {
-  const open = OPEN_ROWS.includes(r);
-  CAP[r+" LEFT"] = open ? 5 : 0;
-  CAP[r+" RIGHT"] = open ? 5 : 0;
-  if (INNER_ROWS.includes(r)) { CAP[r+" CENTER LEFT"] = open ? 2 : 0; CAP[r+" CENTER RIGHT"] = open ? 2 : 0; }
-  else CAP[r+" CENTER"] = open ? 10 : 0;
+  CAP[r+" LEFT"] = 5; CAP[r+" RIGHT"] = 5;
+  if (INNER_ROWS.includes(r)) { CAP[r+" CENTER LEFT"] = 2; CAP[r+" CENTER RIGHT"] = 2; }
+  else if (r === "C") { CAP["C CENTER LEFT"] = 2; CAP["C CENTER MIDDLE"] = 6; CAP["C CENTER RIGHT"] = 2; }
+  else CAP[r+" CENTER"] = 10;
 });
-CAP["L RIGHT"] = 3;   // only 3 seats open in L RIGHT
+CAP["L RIGHT"] = 3;                        // only 3 seats open in L RIGHT
+
+/* Who can use which area, and the max seats per registration */
+const CATS = {
+  "Family":                  { max: 2,  ok: id => "BCDEFG".includes(id[0]) && id !== "C CENTER MIDDLE" && id !== "E CENTER" },
+  "Lecturer":                { max: 10, ok: id => id === "E CENTER" },
+  "VIP":                     { max: 6,  ok: id => id === "C CENTER MIDDLE" },
+  "Sponsor & Media Partner": { max: 5,  ok: id => "HIJKL".includes(id[0]) },
+  "General Public":          { max: 5,  ok: id => "HIJKL".includes(id[0]) }
+};
+const NAMES = { "LEFT":"Left", "CENTER":"Center", "RIGHT":"Right", "CENTER LEFT":"Center left", "CENTER RIGHT":"Center right", "CENTER MIDDLE":"Center" };
 
 let used = {};
-let sel = {};                       // blockId -> number of seats
+let sel = {};                               // blockId -> number of seats
 const $ = id => document.getElementById(id);
 const qty = () => parseInt($("qty").value, 10) || 0;
+const cat = () => $("cat").value;
 const total = () => Object.values(sel).reduce((a, b) => a + b, 0);
 const left = id => Math.max(0, CAP[id] - (used[id] || 0));
-const NAMES = { "LEFT":"Left", "CENTER":"Center", "RIGHT":"Right", "CENTER LEFT":"Center left", "CENTER RIGHT":"Center right" };
+const allowed = id => !!cat() && CATS[cat()].ok(id);
 
 function adjust(id, d) {
   const n = (sel[id] || 0) + d;
@@ -190,11 +196,9 @@ function makeBlock(r, id, cls) {
   b.className = "blk " + cls;
   b.setAttribute("aria-label", id);
   const rem = left(id), cur = sel[id] || 0;
-  if (CAP[id] === 0) { b.classList.add("blocked"); b.innerHTML = `<b>${r}</b>`; return b; }
-  const name = NAMES[id.slice(2)];
-  if (rem === 0) { b.classList.add("blocked"); b.innerHTML = `<b>${r}</b>`; return b; }
+  if (!allowed(id) || rem === 0) { b.classList.add("blocked"); b.innerHTML = `<b>${r}</b>`; return b; }
   if (cur > 0) b.classList.add("on");
-  b.innerHTML = `<span class="lbl">${name}</span><span class="rem">${rem} left</span>
+  b.innerHTML = `<span class="lbl">${NAMES[id.slice(2)]}</span><span class="rem">${rem} left</span>
     <div class="step"><button type="button" class="sb" aria-label="Remove one seat from ${id}">&minus;</button><span class="n">${cur}</span><button type="button" class="sb" aria-label="Add one seat to ${id}">+</button></div>`;
   const [minus, plus] = b.querySelectorAll(".sb");
   minus.disabled = cur === 0;
@@ -207,6 +211,7 @@ function makeBlock(r, id, cls) {
 function render() {
   const box = $("blocks");
   box.innerHTML = "";
+  let group = null;
   ROWS.forEach(r => {
     const row = document.createElement("div");
     row.className = "row";
@@ -221,13 +226,30 @@ function render() {
       const gap = document.createElement("div"); gap.className = "gapf"; inner.appendChild(gap);
       inner.appendChild(makeBlock(r, `${r} CENTER RIGHT`, "sm"));
       row.appendChild(inner);
+    } else if (r === "C") {
+      const inner = document.createElement("div");
+      inner.className = "C inner cc";
+      inner.appendChild(makeBlock(r, "C CENTER LEFT", "c2"));
+      inner.appendChild(makeBlock(r, "C CENTER MIDDLE", "c6"));
+      inner.appendChild(makeBlock(r, "C CENTER RIGHT", "c2"));
+      row.appendChild(inner);
     } else row.appendChild(makeBlock(r, `${r} CENTER`, "C"));
     row.appendChild(stair());
     row.appendChild(makeBlock(r, `${r} RIGHT`, "R"));
-    box.appendChild(row);
+
+    if (INNER_ROWS.includes(r)) {              // rows F-I share one "ENTRANCE" label in the middle
+      if (!group) {
+        group = document.createElement("div"); group.className = "entr";
+        const t = document.createElement("span"); t.className = "entrance"; t.textContent = "ENTRANCE"; group.appendChild(t);
+        box.appendChild(group);
+      }
+      group.appendChild(row);
+    } else { group = null; box.appendChild(row); }
   });
   const list = Object.entries(sel).map(([id, n]) => `${id} (${n})`).join(", ");
-  $("summary").textContent = !qty() ? "Please select the quantity of participants first" : total() ? `Selected ${total()}/${qty()}: ${list}` : "No seats selected";
+  $("summary").textContent = !cat() ? "Please select your attendee category first"
+    : !qty() ? "Please select the quantity of participants"
+    : total() ? `Selected ${total()}/${qty()}: ${list}` : "No seats selected";
 }
 
 function say(t, ok) { const m = $("msg"); m.textContent = t; m.className = ok ? "ok" : "err"; }
@@ -244,6 +266,15 @@ async function load() {
   } catch (e) { say("Could not load availability. Please refresh the page.", false); }
 }
 
+$("cat").onchange = () => {
+  sel = {}; say("", true);
+  const max = CATS[cat()].max, q = $("qty");
+  q.innerHTML = '<option value="" selected disabled>Select</option>' + Array.from({ length: max }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
+  q.disabled = false;
+  $("maxhint").textContent = `Maximum ${max} seat${max > 1 ? "s" : ""} per registration.`;
+  render();
+};
+
 $("qty").onchange = () => {
   if (total() > qty()) { sel = {}; say("Quantity changed, so your seat selection was reset. Please choose your seats again.", false); }
   render();
@@ -256,9 +287,8 @@ $("f").onsubmit = async ev => {
   if (email && !/^\S+@\S+\.\S+$/.test(email)) return say("Please enter a valid email.", false);
   if (!name) return say("Please enter your full name.", false);
   if (wa && !/^\+?[0-9\s-]{9,16}$/.test(wa)) return say("Please enter a valid WhatsApp number.", false);
+  if (!cat()) return say("Please select your attendee category.", false);
   if (!qty()) return say("Please select the quantity of participants.", false);
-  if (!$("cat").value) return say("Please select your attendee category.", false);
-  if (!$("src").value) return say("Please select where you got information about this event.", false);
   if (total() !== qty()) return say(`Please choose exactly ${qty()} seat(s). You have chosen ${total()}.`, false);
 
   const seats = Object.entries(sel).map(([block, n]) => ({ block, n }));
@@ -267,7 +297,7 @@ $("f").onsubmit = async ev => {
     const r = await fetch(API_URL, {
       method: "POST",
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ email, name, wa, qty: qty(), category: $("cat").value, source: $("src").value, seats })
+      body: JSON.stringify({ email, name, wa, qty: qty(), category: cat(), seats })
     });
     const d = await r.json();
     if (d.ok) {
