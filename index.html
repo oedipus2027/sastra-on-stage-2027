@@ -1,329 +1,578 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registration | Sastra on Stage 2027: OEDIPUS</title>
+<meta name="theme-color" content="#13100e">
+<title>Tiket Oedipus | Sastra on Stage 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
-  :root{--wine:#5a182b;--cream:#faf7f4;--ink:#2b1a20;--muted:#6f5e63;--line:#e3d9d6;--taken:#d8d0c8;--blocked:#e6e0da}
-  *{box-sizing:border-box}
-  body{margin:0;background:#f3eeea;color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.55}
-  main{max-width:740px;margin:0 auto;padding:32px 16px 64px}
-  h1{font-size:2rem;margin:0 0 4px;color:var(--wine)}
-  .tag{color:var(--muted);font-style:italic;margin:0 0 28px}
-  label{display:block;font-weight:bold;margin:18px 0 6px}
-  .hint{font-size:.9rem;color:var(--muted);margin:2px 0 6px;font-weight:normal}
-  .warn{font-size:.92rem;background:#f6e9ec;border-left:3px solid var(--wine);padding:8px 12px;margin:8px 0 0}
-  input,select{width:100%;padding:11px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff}
-  input[readonly]{background:#f1ebe7;color:var(--muted)}
-  input:focus,select:focus,button:focus-visible{outline:2px solid var(--wine);outline-offset:1px}
-  .map{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:14px}
-  .stage{background:var(--wine);color:#fff;text-align:center;letter-spacing:.2em;padding:18px;border-radius:8px;margin-bottom:10px}
-  .pub{background:var(--taken);color:#7d746d;text-align:center;padding:14px;border-radius:8px;margin-bottom:8px;font-size:.95rem}
-  .row{display:flex;gap:8px;margin-bottom:8px}
-  .row>*{min-width:0}
-  .L,.R{flex:5}.C{flex:10}
-  .blk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;padding:6px 2px;width:100%;
-       background:#fff;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink);cursor:pointer;text-align:center}
-  .blk b{font-size:.9rem;letter-spacing:.03em}
-  .blk small{font-size:.75rem;color:var(--muted)}
-  .blk:hover:not(:disabled){border-color:var(--wine)}
-  .blk.mine{background:var(--wine);border-color:var(--wine);color:#fff}
-  .blk.mine small{color:#f0d9df}
-  .blk:disabled{cursor:not-allowed;background:var(--taken);color:#8d837b}
-  .blk.blocked:disabled{background:var(--blocked);border-style:dashed;color:#b3aaa3}
-  .blk:disabled small{color:#8d837b}
-  .blk.short{background:var(--taken);color:#8d837b}
-  .inner{display:flex;gap:8px;min-width:0}
-  .inner .sm{flex:3}
-  .inner .gapf{flex:4}
-  .stair{flex:0 0 14px;width:14px;height:14px;border-radius:50%;background:#8c3a52;align-self:center}
-  /* stepper blocks */
-  .rl{flex:0 0 16px;align-self:center;text-align:center;font-weight:bold}
-  div.blk{cursor:default;min-height:0;padding:3px 2px;gap:0}
-  div.blk.blocked{background:var(--blocked);border-style:dashed;color:#b3aaa3;min-height:32px}
-  div.blk.full{background:var(--taken);color:#8d837b}
-  div.blk.on{border:2px solid var(--wine)}
-  .lbl{font-size:.68rem;color:var(--muted);line-height:1.1}
-  .rem{font-size:.78rem;font-weight:bold;line-height:1.15}
-  .step{display:flex;align-items:center;gap:5px;margin-top:1px}
-  .step .n{min-width:14px;font-weight:bold}
-  .sb{width:20px;height:20px;font-size:.85rem;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;line-height:1;padding:0;cursor:pointer}
-  .sb:hover:not(:disabled){border-color:var(--wine)}
-  .sb:disabled{opacity:.35;cursor:not-allowed}
-  @media (max-width:520px){
-    .map{padding:10px}
-    .row{gap:4px;margin-bottom:5px}
-    .rl{flex-basis:14px}
-    .stair{flex-basis:10px;width:10px;height:10px}
-    .inner{gap:4px}.inner .gapf{display:none}.inner .sm{flex:1}
-    div.blk{padding:3px 1px}
-    .lbl{font-size:.6rem}.rem{font-size:.68rem}
-    .step{gap:2px}.sb{width:17px;height:17px;font-size:.75rem}.step .n{min-width:9px;font-size:.75rem}
-  }
-  /* unified site additions */
-  .entr{position:relative}
-  .entrance{position:absolute;left:calc(50% + 8px);top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;letter-spacing:.35em;font-size:.78rem;color:var(--muted);pointer-events:none;white-space:nowrap}
-  .cc .c2{flex:2}.cc .c6{flex:6}
-  .c2 .step{gap:3px}
-  select:disabled{background:#f1ebe7;color:var(--muted)}
-  @media (max-width:520px){
-    .inner .gapf{display:block;flex:0 0 16px}
-    .cc{flex-wrap:wrap}
-    .cc .c6{flex:1 1 100%;order:-1}
-    .cc .c2{flex:1 1 calc(50% - 2px)}
-    .sb{width:15px;height:15px;font-size:.7rem}.step .n{min-width:8px}
-    .entrance{left:calc(50% + 7px);font-size:.62rem}
-  }
-  .spacer{visibility:hidden}
-  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.9rem}
-  .legend i{display:inline-block;width:16px;height:16px;border-radius:4px;border:1px solid var(--line);vertical-align:-3px;margin-right:6px}
-  #summary{font-weight:bold;font-size:1.1rem;margin:18px 0 4px}
-  #msg{min-height:1.4em;margin:6px 0}
-  .err{color:#a3162f}.ok{color:#1f6b3a}
-  #done{display:none;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:28px 24px}
-  #done h2{margin:0 0 14px;color:var(--wine);font-size:1.5rem}
-  #done .reserved{background:#fff;border-left:3px solid var(--wine);padding:12px 14px;margin:16px 0}
-  button.go{width:100%;margin-top:10px;padding:14px;border:0;border-radius:8px;background:var(--wine);color:#fff;font:inherit;font-size:1.05rem;cursor:pointer}
-  button.go:disabled{opacity:.55;cursor:wait}
+:root{--bg:#13100e;--panel:#1b1714;--line:#2e2822;--ink:#efe6d6;--muted:#a09482;--faint:#8a7e6c;--brass:#c9a26a;--sel:#f4ead6;--selstroke:#fff;--seltx:#17120e;--field:#13100e;--stagefill:#241f1a;--stagestroke:#6b5738;--hair:#3a322b;--sold-bg:#26211c;--sold-tx:#766a5d;--blk-bg:#201b17;--blk-bd:#2c2620;--blk-tx:#716456;--invite-bg:#2b2418;--invite-tx:#e0c590;--family:#86a594;--lecturer:#c9a26a;--public:#7b93b5;--vip:#b58b9c;--danger:#e0a9a9;--success:#9fc2a5;--shadow:0 18px 50px rgba(0,0,0,.28);color-scheme:dark}
+:root[data-theme="light"]{--bg:#f5f0e6;--panel:#fffcf5;--line:#e1d7c4;--ink:#2a2118;--muted:#6b5f4e;--faint:#80745f;--brass:#8f6420;--sel:#2a2118;--selstroke:#8f6420;--seltx:#fffdf8;--field:#fffdf8;--stagefill:#ebe3d3;--stagestroke:#b79a62;--hair:#d6caae;--sold-bg:#e6dfd0;--sold-tx:#95866e;--blk-bg:#ece5d6;--blk-bd:#ddd3be;--blk-tx:#9c907a;--invite-bg:#fbf0d8;--invite-tx:#7a5412;--shadow:0 18px 50px rgba(55,40,20,.09);color-scheme:light}
+@media(prefers-color-scheme:light){:root[data-theme="system"]{--bg:#f5f0e6;--panel:#fffcf5;--line:#e1d7c4;--ink:#2a2118;--muted:#6b5f4e;--faint:#80745f;--brass:#8f6420;--sel:#2a2118;--selstroke:#8f6420;--seltx:#fffdf8;--field:#fffdf8;--stagefill:#ebe3d3;--stagestroke:#b79a62;--hair:#d6caae;--sold-bg:#e6dfd0;--sold-tx:#95866e;--blk-bg:#ece5d6;--blk-bd:#ddd3be;--blk-tx:#9c907a;--invite-bg:#fbf0d8;--invite-tx:#7a5412;--shadow:0 18px 50px rgba(55,40,20,.09);color-scheme:light}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 88% 18%,rgba(201,162,106,.13),transparent 34%),linear-gradient(120deg,transparent 38%,rgba(255,255,255,.018))}header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(201,162,106,.14);border-radius:50%;right:-115px;top:-260px;box-shadow:0 0 0 32px rgba(201,162,106,.025),0 0 0 70px rgba(201,162,106,.02);pointer-events:none}.headrow{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.kicker{letter-spacing:.22em;text-transform:uppercase;font-size:12px;color:var(--brass)}h1{font:600 clamp(42px,7vw,70px)/.98 "Cormorant Garamond",Georgia,serif;margin:7px 0 12px;letter-spacing:.02em}.meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}.tools{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}.seg button{background:none;border:0;color:var(--muted);font:500 12px "DM Sans",sans-serif;padding:6px 11px}.seg button[aria-pressed="true"]{background:var(--brass);color:#1a140c}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:23px;padding:24px 0 92px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}.toolbar .left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}.pill{border:1px solid var(--brass);color:var(--brass);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600}.zoom{display:flex;gap:6px}.zoom button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:18px}.mapscroll{overflow:auto;padding:12px 12px 8px}svg#map{display:block;width:100%;min-width:680px;height:auto;overflow:visible}.stage{fill:var(--stagefill);stroke:var(--stagestroke);stroke-width:1.4}.stg{font:600 18px "Cormorant Garamond",Georgia,serif;letter-spacing:.34em;fill:var(--brass);text-anchor:middle}.entrance{fill:none;stroke:var(--hair);stroke-dasharray:4 4;stroke-width:1.2}.rl{font:600 12px "DM Sans",sans-serif;fill:var(--muted);text-anchor:middle}.sec{font:500 11px "DM Sans",sans-serif;fill:var(--faint);text-anchor:middle;letter-spacing:.03em}.stairdot{fill:#9b3b48}.rowbar{fill:var(--sold-bg);stroke:var(--hair);stroke-width:1.2}.rowbar-tx{font:600 13px "DM Sans",sans-serif;fill:var(--sold-tx);text-anchor:middle}.t-family{--c:var(--family)}.t-lecturer{--c:var(--lecturer)}.t-public{--c:var(--public)}.t-vip{--c:var(--vip)}.t-vip_blocked{--c:#766a5d}.secblk{cursor:pointer;outline:none}.secblk rect.blk-bg{fill:var(--c);stroke:rgba(0,0,0,.28);stroke-width:1.2;transition:filter .12s,stroke .12s}.secblk text.blk-tx{font:600 11.5px "DM Sans",sans-serif;fill:#17120e;pointer-events:none}.secblk.compact text.blk-tx{font-size:10px}.mobile-map .blk-tx{font-size:10px;font-weight:700}.mobile-map .sec{font-size:10px}.mobile-map .rl{font-size:12px}.secblk:hover:not(.sold):not(.blocked) rect.blk-bg{filter:brightness(1.08)}.secblk:focus-visible rect.blk-bg{stroke:var(--ink);stroke-width:2.5}.secblk.sold,.secblk.blocked{cursor:not-allowed}.secblk.sold rect.blk-bg{fill:var(--sold-bg);stroke:var(--hair)}.secblk.sold text.blk-tx{fill:var(--sold-tx)}.secblk.blocked rect.blk-bg{fill:var(--blk-bg);stroke:var(--blk-bd)}.secblk.blocked text.blk-tx{fill:var(--blk-tx)}.secblk.invite rect.blk-bg{fill:var(--invite-bg);stroke:var(--brass);stroke-width:1.7}.secblk.invite text.blk-tx{fill:var(--invite-tx)}.secblk.sel rect.blk-bg{stroke:#fff;stroke-width:2.3}.secblk.sel text.blk-tx{font-weight:700}.qbtn{cursor:pointer}.qbtn rect{fill:rgba(23,18,14,.18);stroke:rgba(23,18,14,.3);stroke-width:1}.qbtn text{font:700 14px "DM Sans",sans-serif;fill:#17120e;text-anchor:middle;pointer-events:none}.qbtn:hover:not(.dis) rect{fill:rgba(23,18,14,.34)}.qbtn.dis{opacity:.3;cursor:not-allowed}
+.legend{list-style:none;margin:0;padding:12px 16px 16px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px 16px;font-size:13px}.legend li{display:flex;align-items:center;gap:9px;color:var(--muted)}.legend b{color:var(--ink);font-weight:600}.legend small{margin-left:auto;color:var(--muted)}.chip{flex:none;width:17px;height:17px;border-radius:5px;background:var(--c);display:inline-block}.chip.family{--c:var(--family)}.chip.lecturer{--c:var(--lecturer)}.chip.vip{--c:var(--vip)}.chip.public{--c:var(--public)}.chip.sel{background:var(--sel);box-shadow:0 0 0 2px var(--selstroke) inset}.chip.sold{background:var(--sold-bg);border:1px solid var(--hair)}.chip.blocked{background:var(--blk-bg);border:1px solid var(--blk-bd)}.chip.invite{background:var(--invite-bg);border:1.5px solid var(--brass)}
+.panel{padding:18px;position:sticky;top:14px}.panel h2{font:600 25px "Cormorant Garamond",Georgia,serif;margin:0 0 12px}.empty{color:var(--muted);font-size:14px;margin:0 0 14px}.items{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.items li{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:14px}.items .id{font-weight:600}.items .sm{display:block;color:var(--muted);font-size:12px;line-height:1.4}.qtyctl{display:inline-flex;align-items:center;gap:6px}.qtyctl button{width:27px;height:27px;border-radius:7px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-weight:600;line-height:1}.qtyctl span{min-width:18px;text-align:center;font-weight:600}.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin-bottom:14px}.total b{font:600 24px "Cormorant Garamond",Georgia,serif}.btn{width:100%;border:0;border-radius:10px;background:var(--brass);color:#1a140c;font:600 15px "DM Sans",sans-serif;padding:12px 16px}.btn:hover:not(:disabled){filter:brightness(1.08)}.btn:disabled{background:var(--blk-bg);color:var(--muted)}.btn.sm{width:auto;padding:8px 13px;font-size:13px}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.linklike{background:none;border:0;color:var(--brass);cursor:pointer;font:inherit;font-size:13.5px;padding:0;text-decoration:underline;text-underline-offset:3px}.hint{color:var(--muted);font-size:12.5px;margin:12px 0 0}.code{margin:0 0 14px}.code form{display:flex;gap:8px;margin-top:8px}.code input,.field input{background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;width:100%;min-width:0}.field input:focus-visible,.code input:focus-visible{outline:2px solid var(--brass);outline-offset:1px}.message{border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:14px}.message.warning{background:#2a2118;border:1px solid #4a3a22;color:#d9bd8a}.message.error{background:#2b1717;border:1px solid #5a2a2a;color:#e0a9a9}.message.info{background:var(--blk-bg);border:1px solid var(--line);color:var(--muted)}:root[data-theme="light"] .message.warning{background:#fbf0d8;color:#6e4c10;border-color:#e2cd9a}:root[data-theme="light"] .message.error{background:#fbe9e7;color:#9b2c24;border-color:#e9b8b2}.statusline{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tag{border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:11px}.tag.confirmed{border-color:var(--success);color:var(--success)}.tag.pending{border-color:var(--brass);color:var(--brass)}footer{padding:0 0 38px;color:var(--muted);font-size:13px}.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:20;box-shadow:0 -8px 28px rgba(0,0,0,.18)}.bar-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar-head b{font-size:15px}.bar span{display:block;color:var(--muted);font-size:12px}.bar-instruction{white-space:nowrap}.bar-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:24vh;overflow-y:auto;overscroll-behavior:contain}.bar-item{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:5px 7px}.bar-item .bar-name{font-size:12px;font-weight:600;min-width:0;overflow-wrap:anywhere}.bar-item .qtyctl{gap:5px;flex:none}.bar-item .qtyctl button{width:36px;height:36px;font-size:18px}.bar-item .qtyctl span{min-width:18px;font-size:13px;color:var(--ink)}.bar .btn{width:100%;padding:11px 18px;min-height:44px}.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:min(92vw,440px);z-index:1000;box-shadow:var(--shadow)}[hidden]{display:none!important}dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}dialog::backdrop{background:rgba(8,6,5,.72)}.dlg{padding:24px 22px 22px;position:relative}.dlg h2{font:600 28px "Cormorant Garamond",Georgia,serif;margin:0 0 6px;padding-right:28px}.dlgx{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:26px;line-height:1}.sum{color:var(--muted);margin:0 0 16px}.field{margin:0 0 14px}.field label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px}.choice{display:flex;gap:10px;flex-wrap:wrap}.choice label{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);cursor:pointer}.choice input{accent-color:var(--brass)}.checkrow{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:12px 0}.checkrow input{margin-top:3px;accent-color:var(--brass)}.row{display:flex;gap:10px;margin-top:14px}.row .btn{flex:1}.formerr{color:var(--danger);font-size:13.5px;margin:0 0 12px}.ticket{border:1px dashed var(--brass);border-radius:12px;padding:16px;margin:14px 0;text-align:center}.ticket .k{letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;color:var(--brass)}.ticket .t{font:600 30px "Cormorant Garamond",Georgia,serif;margin:2px 0}.ticket .m{color:var(--muted);font-size:13.5px}.oid{font:600 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:var(--brass);margin:8px 0}.code-active{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--brass);border-radius:10px;padding:9px 11px;margin:0 0 13px;font-size:13px}.code-active strong{color:var(--brass)}
+@media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start;padding-bottom:48px}.bar{display:none!important}}
+@media(max-width:700px){.wrap{width:min(100% - 26px,1240px)}header{padding:20px 0 16px}.headrow{display:block}.tools{justify-content:flex-start;margin-bottom:13px;gap:6px}.layout{gap:13px;padding:13px 0 86px}.panel{position:static;padding:15px}.meta{font-size:12.5px;gap:3px 12px}.meta span{min-width:0;overflow-wrap:anywhere}.kicker{font-size:10px}h1{font-size:clamp(38px,12vw,52px);margin:5px 0 8px}.card{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.16)}.toolbar{padding:9px 11px;gap:8px}.toolbar .left{font-size:12px;gap:7px}.pill{font-size:11px;padding:3px 9px}.zoom{display:none}.mapscroll{overflow:hidden;padding:7px 4px 5px;touch-action:pan-y}.mapscroll svg#map{width:100%;min-width:0;height:auto;display:block}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:11px 12px 13px;font-size:11.5px}.legend li{gap:7px;min-width:0}.legend .chip{width:14px;height:14px}.legend li:last-child{grid-column:1/-1}.panel h2{font-size:23px}.btn{min-height:44px}.btn.sm{min-height:40px}.qtyctl button{width:36px;height:36px}.code input,.field input{font-size:16px;min-height:44px}.seg button{min-height:36px;padding:7px 10px}.bar{padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:7px}.bar-head{align-items:flex-start}.bar-head span{font-size:11px;max-width:58%;overflow-wrap:anywhere}.bar-instruction{max-width:none!important;white-space:normal!important;text-align:right}.bar-groups{grid-template-columns:repeat(2,minmax(0,1fr));max-height:22vh}.bar-item{padding:4px 5px}.bar-item .bar-name{font-size:11px}.bar-item .qtyctl button{width:38px;height:38px}.bar .btn{min-height:46px;padding:10px 13px;font-size:14px}.toast{bottom:calc(72px + env(safe-area-inset-bottom));font-size:13px}}
+@media(max-width:380px){.bar-groups{grid-template-columns:1fr;max-height:20vh}.wrap{width:calc(100% - 18px)}.legend{font-size:10.5px;gap:7px 8px}.legend .chip{width:12px;height:12px}.toolbar .left{font-size:11px}.meta{font-size:11.5px}.bar span{max-width:58%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Sastra on Stage 2027: OEDIPUS</h1>
-  <p class="tag">One final requiem, for the dead<br>Oh fate, sing us your unending tale.</p>
-
-  <form id="f" novalidate>
-    <label for="email">Email</label>
-    <p class="hint">Please fill in your email or WhatsApp number (at least one is required).</p>
-    <input id="email" type="email" autocomplete="email">
-
-    <label for="name">Full Name</label>
-    <p class="hint">If you are registering more than one person, please enter only one name as the representative.</p>
-    <input id="name" type="text" required autocomplete="name">
-
-    <label for="wa">WhatsApp Number</label>
-    <p class="hint">Please make sure this number is active and can be contacted.</p>
-    <input id="wa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
-
-    <label for="cat">Attendee Category</label>
-    <select id="cat">
-      <option value="" selected disabled>Select</option>
-      <option>Family</option>
-      <option>Lecturer</option>
-      <option>VIP</option>
-      <option>Sponsor &amp; Media Partner</option>
-      <option>General Public</option>
-    </select>
-
-    <label for="qty">Quantity of Participants</label>
-    <p class="hint" id="maxhint">Please select your attendee category first.</p>
-    <select id="qty" disabled>
-      <option value="" selected disabled>Select</option>
-    </select>
-    <div class="warn">Children aged 1&ndash;12 years are not allowed to enter.</div>
-
-    <label>Choose your seats</label>
-    <p class="hint">Use + and &minus; to choose how many seats you want in each area. You can combine areas. Seating inside an area is not numbered. Greyed-out areas are full or unavailable for your category.</p>
-    <div class="map">
-      <div class="stage">STAGE</div>
-      <div class="pub">A</div>
-      <div id="blocks"></div>
-      <div class="legend">
-        <span><i style="background:#fff"></i>Available</span>
-        <span><i style="background:#fff;border:2px solid var(--wine)"></i>Selected</span>
-        <span><i style="background:var(--blocked);border-style:dashed"></i>Full / unavailable</span>
-        <span><i style="background:#8c3a52;border-radius:50%"></i>Stairs</span>
+<header>
+  <div class="wrap headrow">
+    <div>
+      <div class="tools">
+        <div class="seg" id="segTheme" role="group" aria-label="Tema">
+          <button type="button" data-theme="dark">Gelap</button><button type="button" data-theme="light">Terang</button><button type="button" data-theme="system">Sistem</button>
+        </div>
+        <div class="seg" id="segLang" role="group" aria-label="Bahasa">
+          <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
+        </div>
       </div>
+      <div class="kicker" id="series">Sastra on Stage 2027</div>
+      <h1 id="title">Oedipus</h1>
+      <div class="meta"><span id="date">Sabtu, 23 Januari 2027 · 13.00 WIB</span><span id="venue">Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi</span></div>
     </div>
-    <p id="summary">Please select your attendee category first</p>
-    <p id="msg" role="status"></p>
-    <button class="go" id="go" type="submit">Register</button>
-  </form>
+  </div>
+</header>
 
-  <section id="done" role="status" tabindex="-1">
-    <h2>Thank you for being part of Sastra on Stage 2027: OEDIPUS!</h2>
-    <p>Your registration has been successfully submitted. We appreciate your interest and look forward to welcoming you to this theatrical experience.</p>
-    <div class="reserved"><b>Registration received</b><br>Your seats are reserved: <b id="dSeats"></b>. <span id="dContact"></span> once the committee confirms your registration.</div>
-    <p id="dCheck">Please check your email regularly for your registration confirmation. If you have not received it, please check the spam folder in your Gmail.</p>
-    <p>Please arrive 30 minutes before the show starts.</p>
-    <p>See you at the show! &#127917;</p>
-  </section>
+
+<main class="wrap">
+  <div class="layout">
+    <section>
+      <div id="demo" class="message warning" hidden></div>
+      <div id="err" class="message error" hidden></div>
+      <div id="closed" class="message warning" hidden></div>
+      <div class="card">
+        <div class="toolbar">
+          <div class="left"><span id="lblPhase">Fase pemesanan</span><span class="pill" id="phasePill">Loading</span></div>
+          <div class="zoom"><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zIn" type="button" aria-label="Zoom in">+</button></div>
+        </div>
+        <div class="mapscroll" id="mapscroll"><svg id="map" class="loading" viewBox="0 0 820 620" role="group" aria-label="Denah kursi teater"></svg></div>
+        <ul class="legend" id="legend"></ul>
+      </div>
+    </section>
+
+    <aside class="card panel" id="panel">
+      <h2 id="hOrder">Pemesanan Anda</h2>
+      <div id="codeActive" class="code-active" hidden><span><strong id="codeRole"></strong><span id="codeAppliedText"></span></span><button class="linklike" type="button" id="clearCode">Hapus</button></div>
+      <p class="empty" id="empty">Pilih blok kursi pada denah. Sistem akan mengalokasikan kursi secara otomatis.</p>
+      <ul class="items" id="items"></ul>
+      <div class="total"><span id="lblTotal">Selected seats</span><b id="total">0</b></div>
+      <div class="code" id="codeBox">
+        <button class="linklike" type="button" id="codeToggle">Punya kode akses?</button>
+        <form id="codeForm" hidden>
+          <input id="codeInput" placeholder="Masukkan kode akses" autocomplete="off" autocapitalize="characters" maxlength="24" aria-label="Kode akses">
+          <button class="btn sm" type="submit" id="codeGo">Terapkan</button>
+        </form>
+        <p class="hint" id="codeMsg" hidden></p>
+      </div>
+      <button class="btn" id="go" disabled>Lanjutkan</button>
+      <p class="hint" id="hint">Konfirmasi akan dikirim melalui metode kontak yang Anda pilih.</p>
+    </aside>
+  </div>
+  <footer id="org">Lab Teater · Sastra Inggris, Universitas Gunadarma</footer>
 </main>
 
+<div class="bar" id="bar" hidden><div class="bar-head"><div><b id="barN">0</b><span id="barT"></span></div><span class="bar-instruction" id="barInstruction">Ubah pilihan kursi di sini</span></div><div class="bar-groups" id="barGroups" aria-label="Kontrol pilihan kursi"></div><button class="btn" id="barGo" type="button">Lanjutkan</button></div>
+<div class="toast" id="toast" hidden></div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbwwktNIwqDSUdICYUHWRZrD-EBhDb708IbsALDBcxfPwpAWY8R2oLXhQPSpsjDeIOFquw/exec";
-
-/* ---- Seat setup (must match Code.gs) ---- */
-const ROWS = ["B","C","D","E","F","G","H","I","J","K","L"];
-const INNER_ROWS = ["F","G","H","I"];     // 2 small blocks (2 seats each) near the middle
-const CAP = {};
-ROWS.forEach(r => {
-  CAP[r+" LEFT"] = 5; CAP[r+" RIGHT"] = 5;
-  if (INNER_ROWS.includes(r)) { CAP[r+" CENTER LEFT"] = 2; CAP[r+" CENTER RIGHT"] = 2; }
-  else if (r === "C") { CAP["C CENTER LEFT"] = 2; CAP["C CENTER MIDDLE"] = 6; CAP["C CENTER RIGHT"] = 2; }
-  else CAP[r+" CENTER"] = 10;
-});
-CAP["L RIGHT"] = 3;                        // only 3 seats open in L RIGHT
-
-/* Who can use which area, and the max seats per registration */
-const CATS = {
-  "Family":                  { max: 2,  ok: id => "BCDEFG".includes(id[0]) && id !== "C CENTER MIDDLE" && id !== "E CENTER" },
-  "Lecturer":                { max: 10, ok: id => id === "E CENTER" },
-  "VIP":                     { max: 6,  ok: id => id === "C CENTER MIDDLE" },
-  "Sponsor & Media Partner": { max: 5,  ok: id => "HIJKL".includes(id[0]) },
-  "General Public":          { max: 5,  ok: id => "HIJKL".includes(id[0]) }
-};
-const NAMES = { "LEFT":"Left", "CENTER":"Center", "RIGHT":"Right", "CENTER LEFT":"Center left", "CENTER RIGHT":"Center right", "CENTER MIDDLE":"Center" };
-
-let used = {};
-let sel = {};                               // blockId -> number of seats
-const $ = id => document.getElementById(id);
-const qty = () => parseInt($("qty").value, 10) || 0;
-const cat = () => $("cat").value;
-const total = () => Object.values(sel).reduce((a, b) => a + b, 0);
-const left = id => Math.max(0, CAP[id] - (used[id] || 0));
-const allowed = id => !!cat() && CATS[cat()].ok(id);
-
-function adjust(id, d) {
-  const n = (sel[id] || 0) + d;
-  if (n <= 0) delete sel[id]; else sel[id] = n;
-  say("", true); render();
-}
-
-function makeBlock(r, id, cls) {
-  const b = document.createElement("div");
-  b.className = "blk " + cls;
-  b.setAttribute("aria-label", id);
-  const rem = left(id), cur = sel[id] || 0;
-  if (!allowed(id) || rem === 0) { b.classList.add("blocked"); b.innerHTML = `<b>${r}</b>`; return b; }
-  if (cur > 0) b.classList.add("on");
-  b.innerHTML = `<span class="lbl">${NAMES[id.slice(2)]}</span><span class="rem">${rem} left</span>
-    <div class="step"><button type="button" class="sb" aria-label="Remove one seat from ${id}">&minus;</button><span class="n">${cur}</span><button type="button" class="sb" aria-label="Add one seat to ${id}">+</button></div>`;
-  const [minus, plus] = b.querySelectorAll(".sb");
-  minus.disabled = cur === 0;
-  plus.disabled = total() >= qty() || cur >= rem;
-  minus.onclick = () => adjust(id, -1);
-  plus.onclick = () => adjust(id, 1);
-  return b;
-}
-
-function render() {
-  const box = $("blocks");
-  box.innerHTML = "";
-  let group = null;
-  ROWS.forEach(r => {
-    const row = document.createElement("div");
-    row.className = "row";
-    const rl = document.createElement("span"); rl.className = "rl"; rl.textContent = r; row.appendChild(rl);
-    const stair = () => { const s = document.createElement("span"); s.className = "stair"; s.setAttribute("aria-hidden", "true"); return s; };
-    row.appendChild(makeBlock(r, `${r} LEFT`, "L"));
-    row.appendChild(stair());
-    if (INNER_ROWS.includes(r)) {
-      const inner = document.createElement("div");
-      inner.className = "C inner";
-      inner.appendChild(makeBlock(r, `${r} CENTER LEFT`, "sm"));
-      const gap = document.createElement("div"); gap.className = "gapf"; inner.appendChild(gap);
-      inner.appendChild(makeBlock(r, `${r} CENTER RIGHT`, "sm"));
-      row.appendChild(inner);
-    } else if (r === "C") {
-      const inner = document.createElement("div");
-      inner.className = "C inner cc";
-      inner.appendChild(makeBlock(r, "C CENTER LEFT", "c2"));
-      inner.appendChild(makeBlock(r, "C CENTER MIDDLE", "c6"));
-      inner.appendChild(makeBlock(r, "C CENTER RIGHT", "c2"));
-      row.appendChild(inner);
-    } else row.appendChild(makeBlock(r, `${r} CENTER`, "C"));
-    row.appendChild(stair());
-    row.appendChild(makeBlock(r, `${r} RIGHT`, "R"));
-
-    if (INNER_ROWS.includes(r)) {              // rows F-I share one "ENTRANCE" label in the middle
-      if (!group) {
-        group = document.createElement("div"); group.className = "entr";
-        const t = document.createElement("span"); t.className = "entrance"; t.textContent = "ENTRANCE"; group.appendChild(t);
-        box.appendChild(group);
-      }
-      group.appendChild(row);
-    } else { group = null; box.appendChild(row); }
-  });
-  const list = Object.entries(sel).map(([id, n]) => `${id} (${n})`).join(", ");
-  $("summary").textContent = !cat() ? "Please select your attendee category first"
-    : !qty() ? "Please select the quantity of participants"
-    : total() ? `Selected ${total()}/${qty()}: ${list}` : "No seats selected";
-}
-
-function say(t, ok) { const m = $("msg"); m.textContent = t; m.className = ok ? "ok" : "err"; }
-
-async function load() {
-  try {
-    const r = await fetch(`${API_URL}?action=seats&t=${Date.now()}`);
-    const d = await r.json();
-    used = d.used || {};
-    let changed = false;
-    Object.keys(sel).forEach(id => { if (sel[id] > left(id)) { changed = true; if (left(id) > 0) sel[id] = left(id); else delete sel[id]; } });
-    if (changed) say("Some seats were just taken by someone else. Please check your selection.", false);
-    render();
-  } catch (e) { say("Could not load availability. Please refresh the page.", false); }
-}
-
-$("cat").onchange = () => {
-  sel = {}; say("", true);
-  const max = CATS[cat()].max, q = $("qty");
-  q.innerHTML = '<option value="" selected disabled>Select</option>' + Array.from({ length: max }, (_, i) => `<option value="${i+1}">${i+1}</option>`).join("");
-  q.disabled = false;
-  $("maxhint").textContent = `Maximum ${max} seat${max > 1 ? "s" : ""} per registration.`;
-  render();
+/* Set apiUrl when this page is hosted outside Apps Script. Use the deployed /exec URL. */
+const CONFIG = {
+  apiUrl: 'https://script.google.com/macros/s/AKfycbwSkloA2Rby2fXGSDFZlf4IpoqwbCK_TSCNPvGEyDTZ5ON17xM331ls14T-piSGFCcm/exec',
+  // Apps Script does not provide browser WebSockets. Use adaptive polling:
+  // faster while seats are selected/checkout is open, slower while browsing.
+  pollActiveMs: 8000,
+  pollIdleMs: 20000,
+  pollJitterMs: 3000,
+  pollHiddenMs: 90000
 };
 
-$("qty").onchange = () => {
-  if (total() > qty()) { sel = {}; say("Quantity changed, so your seat selection was reset. Please choose your seats again.", false); }
-  render();
+const DEFAULT_LAYOUT = [
+  { row: 'A', total: 20, tier: 'vip_blocked', hasEntrance: false, sections: [{ key: 'full', label: 'Full row', count: 20, disabled: true, seats: Array.from({length:20}, (_,i)=>'A'+(i+1)) }] },
+  ...['B','C'].map(row => ({ row, total:20, tier:'family', hasEntrance:false, sections:[
+    {key:'left',label:'Left',count:5,seats:[1,2,3,4,5].map(n=>row+n)},
+    {key:'center',label:'Center',count:10,seats:[6,7,8,9,10,11,12,13,14,15].map(n=>row+n)},
+    {key:'right',label:'Right',count:5,seats:[16,17,18,19,20].map(n=>row+n)}
+  ]})),
+  ...['D','E'].map(row => ({ row, total:20, tier:'family', hasEntrance:false, sections:[
+    {key:'left',label:'Left',count:5,seats:[1,2,3,4,5].map(n=>row+n)},
+    {key:'center',label:'Center',count:10,tier:row==='D'?'lecturer':'vip',seats:[6,7,8,9,10,11,12,13,14,15].map(n=>row+n)},
+    {key:'right',label:'Right',count:5,seats:[16,17,18,19,20].map(n=>row+n)}
+  ]})),
+  ...['F','G','H','I'].map(row => ({ row, total:14, tier:row==='F'||row==='G'?'family':'public', hasEntrance:true, sections:[
+    {key:'left',label:'Left',count:5,seats:[1,2,3,4,5].map(n=>row+n)},
+    {key:'center_left',label:'Center left',count:2,disabled:row==='F'||row==='G',seats:[6,7].map(n=>row+n)},
+    {key:'center_right',label:'Center right',count:2,disabled:row==='F'||row==='G',seats:[8,9].map(n=>row+n)},
+    {key:'right',label:'Right',count:5,seats:[10,11,12,13,14].map(n=>row+n)}
+  ]})),
+  ...['J','K','L'].map(row => ({ row, total:20, tier:'public', hasEntrance:false, sections:[
+    {key:'left',label:'Left',count:5,seats:[1,2,3,4,5].map(n=>row+n)},
+    {key:'center',label:'Center',count:10,seats:[6,7,8,9,10,11,12,13,14,15].map(n=>row+n)},
+    {key:'right',label:'Right',count:5,seats:[16,17,18,19,20].map(n=>row+n)}
+  ]}))
+];
+
+const TEXT = {
+  id: {
+    themeDark:'Gelap',themeLight:'Terang',themeSystem:'Sistem',themeGroup:'Tema',languageGroup:'Bahasa',phase:'Fase pemesanan',order:'Pemesanan Anda',total:'Jumlah kursi dipilih',continue:'Lanjutkan',view:'Lihat pilihan',
+    empty:'Pilih blok kursi pada denah. Sistem akan mengalokasikan kursi secara otomatis.',hint:'Konfirmasi akan dikirim melalui metode kontak yang Anda pilih.',
+    legendFamily:'Athens (B–G)',legendPublic:'Thebes (H–L)',selected:'Dipilih',taken:'Sudah direservasi',blocked:'Tidak tersedia',blindSpot:'Blind spot — pandangan terhalang',blindSpotNote:'Mohon maaf, bagian tengah kiri dan kanan baris F dan G ditutup karena blind spot (pandangan terhalang).',needsCode:'Memerlukan kode akses',
+    codeToggle:'Punya kode akses?',codePlaceholder:'Masukkan kode akses',apply:'Terapkan',remove:'Hapus',codeApplied:' — akses aktif',codeInvalid:'Kode akses tidak valid.',codeLecturer:'Kode akses Delphi diterapkan.',codeVip:'Kode akses Corinth diterapkan.',
+    add:'Tambah kursi',minus:'Kurangi kursi',available:'tersedia',seats:'kursi',closed:'Reservasi sedang ditutup.',loading:'Memuat…',demo:'Mode pratinjau: reservasi tidak disimpan dan notifikasi tidak dikirim. Hubungkan halaman ke backend sebelum digunakan publik.',
+    network:'Tidak dapat memuat status kursi. Periksa koneksi dan muat ulang halaman.',chooseCodeLecturer:'D Center memerlukan kode akses Delphi.',chooseCodeVip:'E Center memerlukan kode akses Corinth.',full:'Blok ini sudah penuh atau tidak tersedia.',
+    details:'Data reservasi',name:'Nama lengkap',contact:'Kontak untuk konfirmasi',email:'Alamat email',whatsapp:'Nomor WhatsApp (wajib)',emailOption:'Email',whatsappOption:'WhatsApp',
+    consent:'Saya menyetujui penggunaan nomor WhatsApp wajib dan alamat email (jika diisi) untuk konfirmasi reservasi serta informasi acara.',submit:'Konfirmasi reservasi',back:'Kembali',processing:'Memproses…',
+    nameRequired:'Masukkan nama lengkap.',contactRequired:'Pilih metode konfirmasi.',emailInvalid:'Masukkan alamat email yang valid.',waInvalid:'Masukkan nomor WhatsApp aktif.',consentRequired:'Persetujuan diperlukan untuk mengirim konfirmasi.',
+    confirmed:'Terkonfirmasi',pending:'Menunggu',cancelled:'Dibatalkan',checkin:'Status check-in',not:'Belum check-in',completed:'Selesai',roleLecturer:'Delphi',roleVip:'Corinth',
+    success:'Reservasi berhasil dicatat.',notifySent:'Konfirmasi reservasi telah dikirim otomatis ke email Anda. Panitia juga dapat menghubungi Anda melalui WhatsApp.',notifyManual:'Reservasi tersimpan. Email tidak diisi; panitia dapat menghubungi Anda melalui tautan WhatsApp di data reservasi.',notifyProcessing:'Reservasi tersimpan. Konfirmasi email sedang diproses.',notifyFailed:'Reservasi tersimpan, tetapi email belum berhasil dikirim. Silakan hubungi panitia melalui WhatsApp.',notifyQuota:'Reservasi tersimpan, tetapi kuota pengiriman email sedang habis. Panitia dapat mengirim ulang setelah kuota tersedia.',notifyDemo:'Mode pratinjau: notifikasi tidak benar-benar dikirim.',
+    eventDetails:'Detail acara',venue:'Tempat acara',date:'Tanggal',time:'Waktu',seatArea:'Lokasi tempat duduk Anda',quantity:'Jumlah',seatsUnit:'kursi',arrival:'Anjuran kedatangan',dress:'Dress code',reservationId:'ID pemesanan',
+    arrivalText:'Mohon datang 30 menit sebelum pertunjukan untuk registrasi.',close:'Tutup',
+    bookingConflict:'Kursi pilihan Anda baru saja direservasi orang lain.',serverBusy:'Lalu lintas reservasi sedang tinggi. Sistem telah mencoba kembali. Silakan coba lagi beberapa saat.',retrying:'Server sedang memproses reservasi lain. Mencoba kembali secara otomatis…',
+    phaseUpcoming:'Belum dibuka',phaseBreak:'Jeda fase',phaseClosed:'Ditutup',
+    publicPhase:'Area Thebes baru dibuka pada fase Public.',familyLimit:'Maksimal 2 kursi Athens dalam satu reservasi.',lecturerLimit:'Maksimal 10 kursi Delphi dalam satu reservasi.',vipLimit:'Maksimal 10 kursi Corinth dalam satu reservasi.',publicLimit:'Maksimal 5 kursi total dalam satu reservasi Thebes.',testLimit:'Maksimal 5 kursi dalam satu reservasi uji coba.',reservationPendingNotice:'Reservasi Anda berstatus Pending. Panitia akan memperbarui statusnya.',
+    contactPrivacy:'Nomor WhatsApp wajib untuk dihubungi panitia. Email opsional dan digunakan untuk konfirmasi otomatis.'
+  },
+  en: {
+    themeDark:'Dark',themeLight:'Light',themeSystem:'System',themeGroup:'Theme',languageGroup:'Language',phase:'Reservation phase',order:'Your booking',total:'Selected seats',continue:'Continue',view:'Review selection',
+    empty:'Choose a seat block on the map. Seats will be allocated automatically.',hint:'A confirmation will be sent using your selected contact method.',
+    legendFamily:'Athens (B–G)',legendPublic:'Thebes (H–L)',selected:'Selected',taken:'Already reserved',blocked:'Unavailable',blindSpot:'Blind spot — obstructed view',blindSpotNote:'We apologize, the center-left and center-right sections of rows F and G are closed due to obstructed views.',needsCode:'Access code required',
+    codeToggle:'Have an access code?',codePlaceholder:'Enter access code',apply:'Apply',remove:'Remove',codeApplied:' — access enabled',codeInvalid:'Invalid access code.',codeLecturer:'Delphi access code applied.',codeVip:'Corinth access code applied.',
+    add:'Add seats',minus:'Remove seats',available:'available',seats:'seats',closed:'Reservations are currently closed.',loading:'Loading…',demo:'Preview mode: reservations are not saved and notifications are not sent. Connect the page to the backend before public use.',
+    network:'Unable to load seat availability. Check your connection and reload the page.',chooseCodeLecturer:'D Center requires a Delphi access code.',chooseCodeVip:'E Center requires a Corinth access code.',full:'This block is full or unavailable.',
+    details:'Reservation details',name:'Full name',contact:'Contact details',email:'Email address',whatsapp:'WhatsApp number (required)',emailOption:'Email',whatsappOption:'WhatsApp',
+    consent:'I agree that my required WhatsApp number and optional email may be used for reservation confirmation and event-related information.',submit:'Confirm reservation',back:'Back',processing:'Processing…',
+    nameRequired:'Enter your full name.',contactRequired:'Choose a confirmation method.',emailInvalid:'Enter a valid email address.',waInvalid:'Enter an active WhatsApp number.',consentRequired:'Consent is required to send the confirmation.',
+    confirmed:'Confirmed',pending:'Pending',cancelled:'Cancelled',checkin:'Check-in status',not:'Not checked in',completed:'Completed',roleLecturer:'Delphi',roleVip:'Corinth',
+    success:'Your reservation has been recorded.',notifySent:'Your reservation confirmation was sent automatically to your email. The committee can also contact you through WhatsApp.',notifyManual:'Your reservation is saved. No email was provided; the committee can contact you through the WhatsApp link in the reservation record.',notifyProcessing:'Your reservation is saved. The email confirmation is being processed.',notifyFailed:'Your reservation is saved, but the email could not be sent. Please contact the committee through WhatsApp.',notifyQuota:'Your reservation was saved, but the email sending quota has been reached. The committee can retry when quota is available.',notifyDemo:'Preview mode: no notification was actually sent.',
+    eventDetails:'Event details',venue:'Venue',date:'Date',time:'Time',seatArea:'Your seat area',quantity:'Quantity',seatsUnit:'seats',arrival:'Arrival recommendation',dress:'Dress code',reservationId:'Order ID',
+    arrivalText:'Please arrive 30 minutes before the performance for registration.',close:'Close',
+    bookingConflict:'A seat you selected has just been reserved by another visitor.',serverBusy:'Reservation traffic is currently high. The system retried the request. Please try again in a moment.',retrying:'The server is processing another reservation. Retrying automatically…',
+    phaseUpcoming:'Not open yet',phaseBreak:'Phase break',phaseClosed:'Closed',
+    publicPhase:'Thebes seating opens during the Public phase.',familyLimit:'A maximum of 2 Athens seats is allowed per reservation.',lecturerLimit:'A maximum of 10 Delphi seats is allowed per reservation.',vipLimit:'A maximum of 10 Corinth seats is allowed per reservation.',publicLimit:'A maximum of 5 seats in total are allowed per Thebes reservation.',testLimit:'A maximum of 5 seats is allowed per test reservation.',reservationPendingNotice:'Your reservation is Pending. The organizer will update its status.',
+    contactPrivacy:'A WhatsApp number is required for committee contact. Email is optional and used for automatic confirmation.'
+  }
 };
 
-$("f").onsubmit = async ev => {
-  ev.preventDefault();
-  const email = $("email").value.trim(), name = $("name").value.trim(), wa = $("wa").value.trim();
-  if (!email && !wa) return say("Please fill in your email or WhatsApp number.", false);
-  if (email && !/^\S+@\S+\.\S+$/.test(email)) return say("Please enter a valid email.", false);
-  if (!name) return say("Please enter your full name.", false);
-  if (wa && !/^\+?[0-9\s-]{9,16}$/.test(wa)) return say("Please enter a valid WhatsApp number.", false);
-  if (!cat()) return say("Please select your attendee category.", false);
-  if (!qty()) return say("Please select the quantity of participants.", false);
-  if (total() !== qty()) return say(`Please choose exactly ${qty()} seat(s). You have chosen ${total()}.`, false);
+const $ = selector => document.querySelector(selector);
+const HAS_GAS = !!(window.google && google.script && google.script.run);
+const API_URL = String(CONFIG.apiUrl || '').trim();
+const DEMO = !HAS_GAS && !API_URL;
+let lang = localStorageSafeGet('oedipus_lang') === 'en' ? 'en' : 'id';
+let theme = localStorageSafeGet('oedipus_theme') || 'system';
+let layout = DEFAULT_LAYOUT;
+let layoutSignature = JSON.stringify(DEFAULT_LAYOUT);
+let compactMap = window.matchMedia ? window.matchMedia('(max-width: 700px)').matches : window.innerWidth <= 600;
+let geometry = buildGeometry(layout, compactMap);
+let seats = geometry.seats;
+let blocks = geometry.blocks;
+let seatById = new Map(seats.map(s=>[s.id,s]));
+let blockById = new Map(blocks.map(b=>[b.id,b]));
+let blockElements = new Map();
+let selected = new Set();
+let access = null;
+let state = {open:false,phase:'loading',phaseLabel:'Loading',taken:[],blocked:['A'],phaseBlocked:[],event:{series:'Sastra on Stage 2027',title:'Oedipus',date:'Sabtu, 23 Januari 2027',dateEn:'Saturday, 23 January 2027',time:'13.00 WIB',timeEn:'1:00 PM WIB',venue:'Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi',venueEn:'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi',organizer:'Lab Teater · Sastra Inggris, Universitas Gunadarma',organizerEn:'Theatre Laboratory · English Literature, Gunadarma University',dresscode:'Merah, putih, hitam, dan emas. Dress code ini tidak wajib; hanya ajakan opsional untuk memeriahkan suasana acara.',dresscodeEn:'Red, white, black, and gold. The dress code is optional and simply intended to add to the event atmosphere.',arrivalMinutes:30}};
+let eventSignature = '';
+let zoom = 1;
+let pollTimer = null;
+let toastTimer = null;
+let activeRequestKey = '';
+let lastReservation = null;
+let dialogMode = '';
 
-  const seats = Object.entries(sel).map(([block, n]) => ({ block, n }));
-  const btn = $("go"); btn.disabled = true; btn.textContent = "Registering...";
-  try {
-    const r = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ email, name, wa, qty: qty(), category: cat(), seats })
+function localStorageSafeGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
+function localStorageSafeSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+function t(key){return (TEXT[lang] && TEXT[lang][key]) || TEXT.id[key] || key}
+function localizedSection(value){
+  if(lang!=='id')return value;
+  const labels={'Left':'Kiri','Center':'Tengah','Right':'Kanan','Center left':'Tengah kiri','Center right':'Tengah kanan','Center Left':'Tengah kiri','Center Right':'Tengah kanan','Full Row':'Seluruh baris'};
+  return labels[value]||value;
+}
+function localizedBlockName(value){
+  const match=String(value||'').match(/^([A-L])\s+(.+)$/);
+  return match?match[1]+' '+localizedSection(match[2]):String(value||'');
+}
+function phaseText(){
+  if(state.phase==='loading')return t('loading');
+  if(lang==='id') return state.phaseLabel || t('loading');
+  return state.phaseLabelEn || state.phaseLabel || t('loading');
+}
+function closedMessageText(){
+  const raw=String(state.closedMessage||'');
+  if(lang==='id'||!raw)return raw||t('closed');
+  if(raw.indexOf('ditutup oleh panitia')>=0)return 'Reservations have been closed by the organizer.';
+  if(raw.indexOf('belum dibuka')>=0)return 'Reservations have not opened yet.';
+  if(state.phase==='break')return 'The previous reservation window has ended. The next phase will open according to the schedule.';
+  return 'The reservation period has closed.';
+}
+function translateServerMessage(message){
+  const raw=String(message||'');
+  if(lang==='id')return raw;
+  const exact={
+    'Masukkan nama lengkap.':'Enter your full name.',
+    'Pilih metode konfirmasi: email atau WhatsApp.':'Choose email or WhatsApp as your confirmation method.',
+    'Alamat email tidak valid.':'The email address is invalid.',
+    'Nomor WhatsApp tidak valid. Gunakan nomor aktif dengan kode negara Indonesia.':'Enter a valid active WhatsApp number, including the country code.',
+    'Persetujuan pengiriman konfirmasi wajib diberikan.':'Consent to receive the confirmation is required.',
+    'Pilih minimal satu area kursi.':'Choose at least one seat area.',
+    'Baris A tidak tersedia untuk reservasi.':'Row A is unavailable for reservations.',
+    'Area Thebes baru dibuka pada fase Public.':'Public seating opens during the Public phase.',
+    'Delphi (D Center) memerlukan kode DOSEN101.':'D Center requires the Delphi access code.',
+    'Corinth (E Center) memerlukan kode VIP141.':'E Center requires the Corinth access code.',
+    'D Center dan E Center harus dipesan dalam reservasi terpisah.':'D Center and E Center must be reserved separately.',
+    'Server sedang memproses reservasi lain. Silakan coba kembali.':'The server is processing other reservations. Please try again.',
+    'Reservasi sedang ditutup oleh panitia.':'Reservations have been closed by the organizer.',
+    'Periode reservasi sedang ditutup.':'Reservations are currently closed.',
+    'Konfirmasi WhatsApp belum tersedia. Silakan pilih Email atau hubungi panitia.':'WhatsApp confirmation is not configured yet. Please choose email or contact the organizer.',
+    'Terlalu banyak percobaan reservasi dari kontak ini. Coba kembali dalam 10 menit.':'Too many reservation attempts from this contact. Please try again in 10 minutes.',
+    'Jumlah kursi dalam satu reservasi melebihi batas sistem.':'The number of seats in one booking exceeds the system limit.',
+    'Pilih minimal satu area kursi.':'Choose at least one seat area.',
+    'Baris A tidak tersedia untuk reservasi.':'Row A is unavailable for booking.',
+    'Delphi (D Center) memerlukan kode DOSEN101.':'D Center requires the DOSEN101 access code.',
+    'Corinth (E Center) memerlukan kode VIP141.':'E Center requires the VIP141 access code.',
+    'D Center dan E Center harus dipesan dalam reservasi terpisah.':'D Center and E Center must be booked separately.',
+    'Ada lokasi kursi yang tidak dikenal. Muat ulang halaman.':'One or more seat areas are not recognised. Reload the map.',
+    'Baris A tidak tersedia untuk reservasi.':'Row A is not available.',
+    'Mohon maaf, area tengah baris F dan G tidak tersedia karena blind spot (pandangan terhalang).':'We apologize, the center sections of rows F and G are unavailable because of obstructed views.',
+    'Reservasi belum dapat disimpan. Silakan coba kembali.':'Your booking could not be saved. Please try again.',
+    'Status pemesanan tidak valid.':'Invalid booking status.',
+    'Pemesanan tidak ditemukan.':'Booking not found.',
+    'Pemesanan dibatalkan dan tidak dapat check-in.':'This booking was cancelled and cannot be checked in.',
+    'Status check-in tidak valid.':'Invalid check-in status.'
+  };
+  if(exact[raw])return exact[raw];
+  let match=raw.match(/^Maksimal (\d+) kursi Athens per reservasi\.$/);if(match)return 'Maximum '+match[1]+' Athens seats per reservation.';
+  match=raw.match(/^Maksimal (\d+) kursi Delphi per reservasi\.$/);if(match)return 'Maximum '+match[1]+' Delphi seats per reservation.';
+  match=raw.match(/^Maksimal (\d+) kursi Corinth per reservasi\.$/);if(match)return 'Maximum '+match[1]+' Corinth seats per reservation.';
+  match=raw.match(/^Maksimal (\d+) kursi Thebes per reservasi\.$/);if(match)return 'Maximum '+match[1]+' Thebes seats per reservation.';
+  match=raw.match(/^Maksimal (\d+) kursi total per reservasi pada fase Thebes\.$/);if(match)return 'Maximum '+match[1]+' seats in total per reservation during the Thebes phase.';
+  match=raw.match(/^Maksimal (\d+) kursi per reservasi pada fase Public\.$/);if(match)return 'Maximum '+match[1]+' seats per reservation during the Public phase.';
+  match=raw.match(/^Maksimal (\d+) kursi total per reservasi pada fase Beta Test\.$/);if(match)return 'Maximum '+match[1]+' seats per reservation during Beta Test.';
+  if(raw.indexOf('Lokasi berikut sedang ditutup:')===0)return 'Some selected seat areas are currently unavailable.';
+  if(raw.indexOf('baru saja direservasi orang lain')>=0)return t('bookingConflict');
+  if(raw.indexOf('tidak dikenal')>=0)return 'One or more seat areas are not recognised. Reload the map.';
+  return 'The reservation could not be completed. Please check your details and try again.';
+}
+function esc(value){return String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function randomKey(){return (window.crypto&&crypto.randomUUID)?crypto.randomUUID():('req-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2))}
+function cleanDateLabel(value){
+  let raw=String(value||'').replace(/\s+/g,' ').trim();
+  if(!raw)return '';
+  const hasTimeOrZone=/(?:GMT[+-]\d{2}:?\d{2}|UTC[+-]\d{2}:?\d{2}|\b\d{1,2}[:.]\d{2}(?::\d{2})?\b)/i.test(raw);
+  if(hasTimeOrZone){
+    const parsed=new Date(raw);
+    if(!Number.isNaN(parsed.getTime())){
+      return new Intl.DateTimeFormat(lang==='en'?'en-GB':'id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(parsed);
+    }
+  }
+  raw=raw
+    .replace(/\s*(?:(?:pukul|at)\s+)?(?:[01]?\d|2[0-3])[:.]\d{2}(?::\d{2})?\s*(?:(?:GMT|UTC)[+-]\d{2}:?\d{2})?(?:\s*(?:AM|PM))?(?:\s*(?:WIB|WITA|WIT))?(?:\s*\([^)]*\))?\s*$/i,'')
+    .replace(/\s+(?:pukul|at)\s*$/i,'')
+    .replace(/\s+(?:GMT|UTC)[+-]\d{2}:?\d{2}(?:\s*\([^)]*\))?$/i,'')
+    .replace(/\s+00:00(?::00)?$/i,'');
+  return raw.trim().replace(/[·,|–—-]$/,'').trim();
+}
+function cleanVenueLabel(value){
+  let text=String(value||'').replace(/\s+/g,' ').trim();
+  text=text.replace(/(?:^|[\s,;·|–—@])(?:(?:pukul|at)\s+)?(?:[01]?\d|2[0-3])[:.]\d{2}(?::\d{2})?(?:\s*(?:AM|PM))?(?:\s*(?:WIB|WITA|WIT))?(?=$|[\s,;·|–—])/gi,' ');
+  text=text.replace(/\b(?:pukul|at)\s*$/i,'').replace(/\s+([,;])/g,'$1').replace(/\s*,\s*,+/g,', ').replace(/\s*·\s*·+/g,' · ');
+  return text.replace(/\s{2,}/g,' ').trim().replace(/^[,;·|–—-]+|[,;·|–—-]+$/g,'').trim();
+}
+
+function applyTheme(value){theme=['dark','light','system'].includes(value)?value:'system';document.documentElement.setAttribute('data-theme',theme);localStorageSafeSet('oedipus_theme',theme);document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));}
+function applyLanguage(value){
+  const wasOpen=$('#dlg').open;const previousMode=dialogMode;
+  let savedForm=null;
+  if(wasOpen&&previousMode==='checkout'&&$('#reservationForm')){
+    savedForm={name:$('#fName').value,email:$('#fEmail').value,whatsapp:$('#fWa').value,consent:$('#fConsent').checked};
+  }
+  lang=value==='en'?'en':'id';document.documentElement.lang=lang;localStorageSafeSet('oedipus_lang',lang);renderStatic();renderEventInfo();drawMap();renderLegend();renderAll();
+  if(wasOpen&&previousMode==='checkout'&&savedForm){renderCheckoutForm();$('#fName').value=savedForm.name;$('#fEmail').value=savedForm.email;$('#fWa').value=savedForm.whatsapp;$('#fConsent').checked=savedForm.consent;}
+  else if(wasOpen&&previousMode==='reservation'&&lastReservation)renderReservation(lastReservation,false);
+}
+function renderEventInfo(){
+  const ev=state.event||{};
+  const date=cleanDateLabel(lang==='en'?(ev.dateEn||ev.date):(ev.date||''));
+  const time=lang==='en'?(ev.timeEn||ev.time):(ev.time||'');
+  $('#date').textContent=[date,time].filter(Boolean).join(' · ');
+  $('#venue').textContent=cleanVenueLabel(lang==='en'?(ev.venueEn||'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi'):(ev.venue||''));
+  $('#org').textContent=lang==='en'?(ev.organizerEn||'Theatre Laboratory · English Literature, Gunadarma University'):(ev.organizer||'');
+  document.title=(lang==='id'?'Tiket ':'Tickets for ')+(ev.title||'Oedipus');
+}
+
+function renderStatic(){
+  $('#segTheme button[data-theme="dark"]').textContent=t('themeDark');$('#segTheme button[data-theme="light"]').textContent=t('themeLight');$('#segTheme button[data-theme="system"]').textContent=t('themeSystem');
+  document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
+  document.querySelectorAll('#segLang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  $('#segTheme').setAttribute('aria-label',t('themeGroup'));$('#segLang').setAttribute('aria-label',t('languageGroup'));
+  $('#lblPhase').textContent=t('phase');$('#hOrder').textContent=t('order');$('#lblTotal').textContent=t('total');$('#go').textContent=t('continue');$('#barGo').textContent=t('view');
+  $('#empty').textContent=t('empty');$('#hint').textContent=t('hint');$('#codeToggle').textContent=access?t('remove'):t('codeToggle');$('#codeInput').placeholder=t('codePlaceholder');$('#codeGo').textContent=t('apply');
+  $('#map').setAttribute('aria-label',lang==='id'?'Denah kursi teater':'Theatre seating map');
+  $('#zIn').setAttribute('aria-label',lang==='id'?'Perbesar denah':'Zoom in');$('#zOut').setAttribute('aria-label',lang==='id'?'Perkecil denah':'Zoom out');
+  $('#demo').textContent=t('demo');
+  renderEventInfo();
+}
+
+async function callServer(fn,...args){
+  if(HAS_GAS){
+    return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args));
+  }
+  if(!API_URL) throw new Error('API URL is not configured.');
+  const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})});
+  if(!response.ok) throw new Error('HTTP '+response.status);
+  const result=await response.json();
+  if(result&&result.__error) throw new Error(result.__error);
+  return result;
+}
+
+function buildGeometry(source, compact=compactMap){
+  const allSeats=[];const allBlocks=[];const rowMeta=[];
+  const dims=compact
+    ? {left:18,side:94,center:120,centerW:160,right:288,split:60,bh:50,rowStep:58,width:400}
+    : {left:62,side:156,center:252,centerW:316,right:602,split:122,bh:32,rowStep:40,width:820};
+  let y=114;
+  const X_LEFT=dims.left,W_SIDE=dims.side,X_CENTER=dims.center,W_CENTER=dims.centerW,X_RIGHT=dims.right,W_CENTER_SPLIT=dims.split,BH=dims.bh;
+  const X_CENTER_R=X_CENTER+W_CENTER-W_CENTER_SPLIT;
+  source.forEach((rowObj,index)=>{
+    const row=rowObj.row;const isFull=rowObj.sections.length===1&&rowObj.sections[0].disabled;
+    if(index>0&&source[index-1].hasEntrance!==rowObj.hasEntrance&&!source[index-1].sections[0].disabled)y+=rowObj.hasEntrance?(compact?18:18):(compact?10:10);
+    rowMeta.push({row,y,isFull,hasEntrance:!!rowObj.hasEntrance});
+    if(isFull){rowObj.sections[0].seats.forEach((id,i)=>allSeats.push({id,row,number:Number(id.slice(1))||i+1,section:'Full Row',sectionKey:'full',tier:'vip_blocked',blockId:null,disabled:true}));y+=dims.rowStep;return;}
+    rowObj.sections.forEach(section=>{
+      let x=X_CENTER,w=W_CENTER,isCompact=false;
+      if(section.key==='left'){x=X_LEFT;w=W_SIDE}else if(section.key==='right'){x=X_RIGHT;w=W_SIDE}else if(section.key==='center_left'){x=X_CENTER;w=W_CENTER_SPLIT;isCompact=true}else if(section.key==='center_right'){x=X_CENTER_R;w=W_CENTER_SPLIT;isCompact=true}
+      const blockId=row+'_'+section.key;
+      const blockSeats=section.seats.map((id,i)=>{const seat={id,blockId,row,number:Number(id.slice(1))||i+1,section:section.label||section.key,sectionKey:section.key,tier:section.tier||rowObj.tier||'public',disabled:!!section.disabled};allSeats.push(seat);return seat;});
+      allBlocks.push({id:blockId,row,section:section.label||section.key,sectionKey:section.key,tier:section.tier||rowObj.tier||'public',disabled:!!section.disabled,x,y,w,h:BH,compact:isCompact,seats:blockSeats});
     });
-    const d = await r.json();
-    if (d.ok) {
-      $("dSeats").textContent = seats.map(s => `${s.block} (${s.n})`).join(", ");
-      const c = $("dContact");
-      c.textContent = "";
-      c.append(email ? "We will email you at " : "We will contact you via WhatsApp at ");
-      const strong = document.createElement("b"); strong.textContent = email || wa; c.append(strong);
-      $("dCheck").style.display = email ? "" : "none";
-      $("f").style.display = "none";
-      $("done").style.display = "block";
-      $("done").focus();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      sel = {};
-    } else if (d.error === "full") {
-      say("Sorry, some of the seats you chose were just taken. Please check your selection and try again.", false);
-    } else if (d.error === "busy") say("The system is busy. Please try again in a few seconds.", false);
-    else say("Registration failed: " + (d.error || "unknown error"), false);
-  } catch (e) { say("Network error. Please try again.", false); }
-  btn.disabled = false; btn.textContent = "Register";
-  load();
-};
+    y+=dims.rowStep;
+  });
+  return {seats:allSeats,blocks:allBlocks,rowMeta,height:y+24,width:dims.width,compact,dims};
+}
 
-render();
-load();
-setInterval(load, 20000);
+function decor(){
+  const d=geometry.dims,compact=geometry.compact,mapW=geometry.width;
+  const X_LEFT=d.left,W_SIDE=d.side,X_CENTER=d.center,W_CENTER=d.centerW,X_RIGHT=d.right,W_CENTER_SPLIT=d.split;
+  const X_CENTER_R=X_CENTER+W_CENTER-W_CENTER_SPLIT;
+  const X_STAIR_L=X_CENTER-8,X_STAIR_R=X_RIGHT-8,BH=d.bh;
+  let out='';const stageWidth=X_RIGHT+W_SIDE-X_LEFT;
+  out+=`<rect class="stage" x="${X_LEFT}" y="18" width="${stageWidth}" height="62" rx="6"/><text class="stg" x="${mapW/2}" y="55">${lang==='id'?'PANGGUNG':'STAGE'}</text>`;
+  out+=`<text class="sec" x="${X_LEFT+W_SIDE/2}" y="102">${lang==='id'?'Kiri':'Left'}</text><text class="sec" x="${X_CENTER+W_CENTER/2}" y="102">${lang==='id'?'Tengah':'Center'}</text><text class="sec" x="${X_RIGHT+W_SIDE/2}" y="102">${lang==='id'?'Kanan':'Right'}</text>`;
+  const entranceRows=geometry.rowMeta.filter(r=>r.hasEntrance);
+  if(entranceRows.length){const first=entranceRows[0];out+=`<text class="sec" x="${X_CENTER+W_CENTER_SPLIT/2}" y="${first.y-7}">${compact?'CL':(lang==='id'?'Tengah kiri':'Center left')}</text><text class="sec" x="${X_CENTER_R+W_CENTER_SPLIT/2}" y="${first.y-7}">${compact?'CR':(lang==='id'?'Tengah kanan':'Center right')}</text>`;
+    const y0=first.y,y1=entranceRows[entranceRows.length-1].y+BH,mid=Math.round((y0+y1)/2)+4,entX=X_CENTER+W_CENTER_SPLIT+3,entW=W_CENTER-W_CENTER_SPLIT*2-6;
+    out+=`<rect class="entrance" x="${entX}" y="${y0}" width="${entW}" height="${y1-y0}" rx="6"/><text class="sec" x="${entX+entW/2}" y="${mid}">${compact?'ENT.':(lang==='id'?'PINTU MASUK':'ENTRANCE')}</text>`;
+  }
+  geometry.rowMeta.forEach(row=>{const cy=row.y+BH/2+4;out+=`<text class="rl" x="${compact?8:34}" y="${cy}">${row.row}</text><text class="rl" x="${mapW-(compact?8:34)}" y="${cy}">${row.row}</text>`;if(row.isFull){out+=`<rect class="rowbar" x="${X_LEFT}" y="${row.y}" width="${stageWidth}" height="${BH}" rx="6"/><text class="rowbar-tx" x="${X_LEFT+stageWidth/2}" y="${row.y+BH/2+5}">${row.row}</text>`}else{out+=`<circle class="stairdot" cx="${X_STAIR_L}" cy="${cy-4}" r="${compact?4:5.5}"/><circle class="stairdot" cx="${X_STAIR_R}" cy="${cy-4}" r="${compact?4:5.5}"/>`}});
+  return out;
+}
+
+function blockMarkup(block){
+  const compactMapMode=geometry.compact;
+  const label=compactMapMode?compactBlockLabel(block,block.seats.length):localizedBlockName(block.row+' '+block.section);
+  if(compactMapMode){
+    return `<g class="secblk t-${block.tier}${block.compact?' compact':''}" id="blk-${block.id}" data-blk="${block.id}" role="button" tabindex="0" transform="translate(${block.x} ${block.y})"><title></title><rect class="blk-bg" width="${block.w}" height="${block.h}" rx="6"/><text class="blk-tx" x="4" y="${Math.round(block.h/2+4)}">${esc(label)}</text></g>`;
+  }
+  const bw=22,bh=22,by=Math.round((block.h-bh)/2),gap=4,xPlus=block.w-bw-7,xMinus=xPlus-bw-gap,txX=12;
+  return `<g class="secblk t-${block.tier}${block.compact?' compact':''}" id="blk-${block.id}" data-blk="${block.id}" role="group" tabindex="0" transform="translate(${block.x} ${block.y})"><title></title><rect class="blk-bg" width="${block.w}" height="${block.h}" rx="7"/><text class="blk-tx" x="${txX}" y="20">${esc(label)}: ${block.seats.length}</text><g class="qbtn minus dis" data-blk="${block.id}" data-act="dec" role="button" tabindex="-1" transform="translate(${xMinus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">−</text></g><g class="qbtn plus" data-blk="${block.id}" data-act="inc" role="button" tabindex="0" transform="translate(${xPlus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">+</text></g></g>`;
+}
+function compactBlockLabel(block,count){
+  const short={left:'L',center:'C',right:'R',center_left:'CL',center_right:'CR'}[block.sectionKey]||'S';
+  return block.row+'-'+short+':'+count;
+}
+
+function drawMap(){
+  const svg=$('#map');svg.setAttribute('viewBox',`0 0 ${geometry.width} ${geometry.height}`);svg.classList.toggle('mobile-map',geometry.compact);svg.innerHTML=decor()+blocks.map(blockMarkup).join('');blockElements.clear();blocks.forEach(b=>blockElements.set(b.id,svg.querySelector('#blk-'+b.id)));setZoom(zoom);
+}
+
+function isTaken(seat){return (state.taken||[]).includes(seat.id)}
+function isPhaseBlocked(seat){return (state.phaseBlocked||[]).includes(seat.id)}
+function isManualBlocked(seat){return (state.blocked||[]).includes(seat.id)||(state.blocked||[]).includes(seat.row)}
+function hasAccess(seat){if(seat.tier==='lecturer')return !!access&&access.role==='lecturer'&&(access.allowedSeats||[]).includes(seat.id);if(seat.tier==='vip')return !!access&&access.role==='vip'&&(access.allowedSeats||[]).includes(seat.id);return true}
+function canSelect(seat){return !seat.disabled&&!isTaken(seat)&&!isPhaseBlocked(seat)&&!isManualBlocked(seat)&&hasAccess(seat)}
+function seatState(seat){if(seat.disabled)return 'blocked';if(isTaken(seat))return 'sold';if(isPhaseBlocked(seat)||isManualBlocked(seat)&&!['lecturer','vip'].includes(seat.tier))return 'blocked';if(['lecturer','vip'].includes(seat.tier)&&!hasAccess(seat))return 'invite';return 'free'}
+function blockStats(block){const available=block.seats.filter(canSelect),chosen=block.seats.filter(s=>selected.has(s.id));const unchosen=available.filter(s=>!selected.has(s.id)).sort((a,b)=>a.number-b.number);const unavailable=block.seats.filter(s=>seatState(s)==='blocked'||seatState(s)==='invite');return {available:available.length,remaining:unchosen.length,chosen:chosen.length,next:unchosen[0]||null,last:chosen[chosen.length-1]||null,invite:block.seats.some(s=>seatState(s)==='invite'),allUnavailable:available.length===0&&unavailable.length>0,allTaken:block.seats.every(isTaken)}}
+function renderBlock(block){const el=blockElements.get(block.id);if(!el)return;const stats=blockStats(block);let cls='free';if(stats.allTaken)cls='sold';else if(stats.available===0)cls=stats.invite?'invite':'blocked';if(stats.invite&&stats.available>0)cls='invite';el.setAttribute('class',`secblk t-${block.tier}${block.compact?' compact':''} ${cls}${stats.chosen?' sel':''}`);const label=localizedBlockName(block.row+' '+block.section);el.querySelector('.blk-tx').textContent=geometry.compact?compactBlockLabel(block,stats.remaining):`${label}: ${stats.remaining}`;const dec=el.querySelector('.minus'),inc=el.querySelector('.plus');const limitMsg=selectionLimitMessage(block.tier);const canAdd=!!stats.next&&!limitMsg;if(dec){dec.classList.toggle('dis',!stats.last);dec.setAttribute('tabindex',stats.last?'0':'-1');dec.setAttribute('aria-label',t('minus')+' '+label)}if(inc){inc.classList.toggle('dis',!canAdd);inc.setAttribute('tabindex',canAdd?'0':'-1');inc.setAttribute('aria-disabled',String(!canAdd));inc.setAttribute('aria-label',t('add')+' '+label)}const aria=label+(block.disabled?' — '+t('blindSpot'):'')+', '+stats.available+' '+t('available')+(stats.chosen?', '+stats.chosen+' '+t('selected'):'');el.setAttribute('aria-label',aria);el.querySelector('title').textContent=aria;}
+function refreshBlocks(){blocks.forEach(renderBlock)}
+function selectedSeats(){return [...selected].map(id=>seatById.get(id)).filter(Boolean).sort((a,b)=>a.row.localeCompare(b.row)||a.number-b.number)}
+function selectionLimitMessage(tier){
+  const chosen=selectedSeats();
+  if((state.phase==='publik'||state.phase==='public_beta_test')&&(tier==='family'||tier==='public')){
+    const publicPoolCount=chosen.filter(seat=>seat.tier==='family'||seat.tier==='public').length;
+    if(publicPoolCount>=5)return 'publicLimit';
+  }else if(tier==='family'&&chosen.filter(seat=>seat.tier==='family').length>=2){
+    return 'familyLimit';
+  }else if(tier==='public'&&chosen.filter(seat=>seat.tier==='public').length>=5){
+    return 'publicLimit';
+  }
+  if(tier==='lecturer'&&chosen.filter(seat=>seat.tier==='lecturer').length>=10)return 'lecturerLimit';
+  if(tier==='vip'&&chosen.filter(seat=>seat.tier==='vip').length>=10)return 'vipLimit';
+  if((state.phase==='alpha_test'||state.phase==='family_beta_test'||state.phase==='public_beta_test')&&selected.size>=5)return 'testLimit';
+  return '';
+}
+function groupSelection(){const groups=[];blocks.forEach(block=>{const chosen=block.seats.filter(s=>selected.has(s.id));if(chosen.length)groups.push({block,seats:chosen})});return groups}
+function renderLegend(){const tiers=[['family','legendFamily'],['public','legendPublic']];let html=tiers.map(([cls,key])=>`<li><i class="chip ${cls}"></i><span><b>${t(key)}</b></span></li>`).join('');html+=`<li><i class="chip sel"></i><span>${t('selected')}</span></li><li><i class="chip sold"></i><span>${t('taken')}</span></li><li><i class="chip blocked"></i><span>${t('blocked')}</span></li><li><i class="chip invite"></i><span>${t('needsCode')}</span></li><li><i class="chip blocked"></i><span>${t('blindSpotNote')}</span></li>`;$('#legend').innerHTML=html;}
+function renderPanel(){
+  const groups=groupSelection();$('#empty').hidden=groups.length>0;$('#items').innerHTML=groups.map(g=>{const name=localizedBlockName(g.block.row+' '+g.block.section);return `<li><div><span class="id">${esc(name)}</span><span class="sm">${g.seats.length} ${t('seats')}</span></div><div class="qtyctl"><button type="button" data-blk="${g.block.id}" data-act="dec" aria-label="${t('minus')} ${esc(name)}">−</button><span>${g.seats.length}</span><button type="button" data-blk="${g.block.id}" data-act="inc" aria-label="${t('add')} ${esc(name)}" ${blockStats(g.block).next&&!selectionLimitMessage(g.block.tier)?'':'disabled'}>+</button></div></li>`}).join('');
+  const total=selected.size;$('#total').textContent=total+' '+t('seats');$('#go').disabled=!total||!state.open||DEMO;$('#bar').hidden=!total;$('#barN').textContent=total+' '+t('seats');$('#barT').textContent=groups.map(g=>localizedBlockName(g.block.row+' '+g.block.section)+' ('+g.seats.length+')').join(', ');$('#barInstruction').textContent=lang==='id'?'Ubah jumlah kursi langsung di sini':'Adjust seats here';$('#barGo').textContent=t('continue');$('#barGroups').innerHTML=groups.map(g=>{const name=localizedBlockName(g.block.row+' '+g.block.section);const canInc=!!blockStats(g.block).next&&!selectionLimitMessage(g.block.tier);return `<div class="bar-item"><span class="bar-name">${esc(name)}</span><div class="qtyctl"><button type="button" data-bar-blk="${g.block.id}" data-act="dec" aria-label="${t('minus')} ${esc(name)}">−</button><span>${g.seats.length}</span><button type="button" data-bar-blk="${g.block.id}" data-act="inc" aria-label="${t('add')} ${esc(name)}" ${canInc?'':'disabled'}>+</button></div></div>`}).join('');
+  $('#codeActive').hidden=!access;if(access){$('#codeRole').textContent=access.role==='lecturer'?t('roleLecturer'):t('roleVip');$('#codeAppliedText').textContent=t('codeApplied')}
+}
+function renderPhase(){$('#phasePill').textContent=phaseText();$('#closed').hidden=state.phase==='loading'||state.open!==false;$('#closed').textContent=closedMessageText();}
+function renderAll(){renderPhase();refreshBlocks();renderPanel();}
+function toast(message){const el=$('#toast');el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200)}
+function showError(message){$('#err').textContent=message;$('#err').hidden=false}
+function setZoom(value){if(geometry.compact){zoom=1;$('#map').style.width='100%';return;}zoom=Math.max(1,Math.min(2,value));$('#map').style.width=(zoom*100)+'%'}
+let resizeMapTimer=null;
+function rebuildMapForViewport(){const nextCompact=window.matchMedia?window.matchMedia('(max-width: 700px)').matches:window.innerWidth<=600;if(nextCompact===compactMap)return;compactMap=nextCompact;geometry=buildGeometry(layout,compactMap);seats=geometry.seats;blocks=geometry.blocks;seatById=new Map(seats.map(s=>[s.id,s]));blockById=new Map(blocks.map(b=>[b.id,b]));drawMap();renderAll();}
+
+function adjustBlock(blockId,delta){
+  const block=blockById.get(blockId);if(!block)return;const stats=blockStats(block);
+  if(delta<0){if(!stats.last)return;selected.delete(stats.last.id);renderAll();return;}
+  if(!state.open){toast(closedMessageText()||t('closed'));return;}
+  if(!stats.next){if(stats.invite){const special=block.tier==='lecturer'?'chooseCodeLecturer':'chooseCodeVip';toast(t(special))}else if(block.tier==='public'&&(state.phase==='family_dosen'||state.phase==='family_beta_test'))toast(t('publicPhase'));else toast(t('full'));return;}
+  const target=stats.next;const limitMsg=selectionLimitMessage(target.tier);
+  if(limitMsg){toast(t(limitMsg));return;}
+  selected.add(target.id);renderAll();
+}
+
+$('#map').addEventListener('click',event=>{const btn=event.target.closest('.qbtn');if(btn){adjustBlock(btn.dataset.blk,btn.dataset.act==='dec'?-1:1);return;}const block=event.target.closest('.secblk');if(block)adjustBlock(block.dataset.blk,1)});
+$('#map').addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;const btn=event.target.closest('.qbtn');if(btn){event.preventDefault();adjustBlock(btn.dataset.blk,btn.dataset.act==='dec'?-1:1);return;}const block=event.target.closest('.secblk');if(block){event.preventDefault();adjustBlock(block.dataset.blk,1)}});
+$('#items').addEventListener('click',event=>{const button=event.target.closest('button[data-blk]');if(button)adjustBlock(button.dataset.blk,button.dataset.act==='dec'?-1:1)});
+$('#zIn').addEventListener('click',()=>setZoom(zoom+.25));$('#zOut').addEventListener('click',()=>setZoom(zoom-.25));$('#barGroups').addEventListener('click',event=>{const button=event.target.closest('button[data-bar-blk]');if(button)adjustBlock(button.dataset.barBlk,button.dataset.act==='dec'?-1:1)});
+$('#barGo').addEventListener('click',openCheckout);
+$('#segTheme').addEventListener('click',event=>{const b=event.target.closest('button[data-theme]');if(b)applyTheme(b.dataset.theme)});$('#segLang').addEventListener('click',event=>{const b=event.target.closest('button[data-lang]');if(b)applyLanguage(b.dataset.lang)});
+
+$('#codeToggle').addEventListener('click',()=>{if(access){access=null;selected.forEach(id=>{const s=seatById.get(id);if(s&&['lecturer','vip'].includes(s.tier))selected.delete(id)});$('#codeForm').hidden=true;$('#codeInput').value='';$('#codeMsg').hidden=true;$('#codeToggle').textContent=t('codeToggle');renderAll();return;}$('#codeForm').hidden=!$('#codeForm').hidden;if(!$('#codeForm').hidden)$('#codeInput').focus()});
+$('#clearCode').addEventListener('click',()=>{$('#codeToggle').click()});
+$('#codeForm').addEventListener('submit',async event=>{event.preventDefault();const code=$('#codeInput').value.trim();if(!code)return;const button=$('#codeGo');button.disabled=true;try{const result=DEMO?demoCheckCode(code):await callServer('checkCode',code);if(result&&result.ok){access={code:result.code,role:result.role,allowedSeats:result.allowedSeats||[]};$('#codeMsg').hidden=false;$('#codeMsg').textContent=access.role==='lecturer'?t('codeLecturer'):t('codeVip');$('#codeMsg').style.color='var(--success)';$('#codeForm').hidden=true;$('#codeToggle').textContent=t('remove');renderAll();}else{$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}}catch(error){$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}finally{button.disabled=false}});
+function demoCheckCode(code){const normalized=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(normalized==='DOSEN101')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'D'+(i+6))};if(normalized==='VIP141')return{ok:true,code:normalized,role:'vip',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};return{ok:false}}
+
+async function loadStatus(){
+  try{
+    let result;
+    if(DEMO){result={ok:true,open:true,phase:'publik',phaseLabel:lang==='id'?'Pratinjau lokal':'Local preview',layout:DEFAULT_LAYOUT,blocked:['A'],phaseBlocked:[],taken:[],event:{series:'Sastra on Stage 2027',title:'Oedipus',date:'Sabtu, 23 Januari 2027',dateEn:'Saturday, 23 January 2027',time:'13.00 WIB',timeEn:'1:00 PM WIB',venue:'Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi',venueEn:'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi',organizer:'Lab Teater · Sastra Inggris, Universitas Gunadarma',organizerEn:'Theatre Laboratory · English Literature, Gunadarma University',dresscode:'Merah, putih, hitam, dan emas. Dress code ini tidak wajib; hanya ajakan opsional untuk memeriahkan suasana acara.',dresscodeEn:'Red, white, black, and gold. The dress code is optional and simply intended to add to the event atmosphere.',arrivalMinutes:30}};}
+    else result=await callServer('getState');
+    if(!result||!result.ok)throw new Error('Invalid state response');
+    state=result;
+    if(Array.isArray(result.layout)&&result.layout.length){
+      const nextLayoutSignature=JSON.stringify(result.layout);
+      if(nextLayoutSignature!==layoutSignature){
+        layout=result.layout;layoutSignature=nextLayoutSignature;geometry=buildGeometry(layout,compactMap);seats=geometry.seats;blocks=geometry.blocks;seatById=new Map(seats.map(s=>[s.id,s]));blockById=new Map(blocks.map(b=>[b.id,b]));drawMap();
+      }
+    }
+    const lost=[...selected].filter(id=>{const s=seatById.get(id);return !s||!canSelect(s)});
+    const lostAreas=[...new Set(lost.map(id=>{const s=seatById.get(id);if(!s)return id;const labels={left:'Left',center:'Center',right:'Right',center_left:'Center left',center_right:'Center right'};return localizedBlockName(s.row+' '+(labels[s.section]||s.section));}))];
+    lost.forEach(id=>selected.delete(id));
+    $('#err').hidden=true;$('#map').classList.remove('loading');$('#demo').hidden=!DEMO;
+    if(lost.length){
+      const conflictMessage=t('bookingConflict')+' '+lostAreas.join(', ')+'.';
+      if(dialogMode==='checkout'&&$('#dlg').open)$('#dlg').close();
+      toast(conflictMessage);
+    }
+    if(result.event){const nextEventSignature=JSON.stringify(result.event);state.event=result.event;if(nextEventSignature!==eventSignature){eventSignature=nextEventSignature;$('#series').textContent=result.event.series||'';$('#title').textContent=result.event.title||'Oedipus';renderEventInfo();}}
+    renderAll();
+  }catch(error){showError(t('network'));$('#map').classList.remove('loading');}
+}
+function schedulePoll(){
+  clearTimeout(pollTimer);
+  if(document.visibilityState==='hidden'){pollTimer=setTimeout(schedulePoll,CONFIG.pollHiddenMs);return;}
+  const activelyReserving=selected.size>0||dialogMode==='checkout';
+  const base=activelyReserving?CONFIG.pollActiveMs:CONFIG.pollIdleMs;
+  const jitter=Math.floor(Math.random()*CONFIG.pollJitterMs);
+  pollTimer=setTimeout(async()=>{await loadStatus();schedulePoll()},base+jitter);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(pollTimer);loadStatus().finally(schedulePoll)}else schedulePoll()});
+
+function openCheckout(){if(DEMO){toast(t('demo'));return;}if(!selected.size)return;if(!state.open){toast(closedMessageText()||t('closed'));return;}activeRequestKey=randomKey();renderCheckoutForm();}
+$('#go').addEventListener('click',openCheckout);
+
+function renderCheckoutForm(){
+  dialogMode='checkout';
+  const groups=groupSelection();const summary=groups.map(g=>localizedBlockName(g.block.row+' '+g.block.section)+' × '+g.seats.length).join(', ');
+  setDialog(`<h2>${t('details')}</h2><p class="sum">${selected.size} ${t('seats')} · ${esc(summary)}</p>
+    <form id="reservationForm" novalidate>
+      <div class="field"><label for="fName">${t('name')}</label><input id="fName" maxlength="80" autocomplete="name" required></div>
+      <div class="field"><label for="fWa">${t('whatsapp')}</label><input id="fWa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required></div>
+      <div class="field" id="emailField"><label for="fEmail">${t('email')} <small>(${lang==='id'?'opsional':'optional'})</small></label><input id="fEmail" type="email" autocomplete="email"></div>
+      <label class="checkrow"><input type="checkbox" id="fConsent"><span>${t('consent')}<br><span>${t('contactPrivacy')}</span></span></label>
+      <p class="formerr" id="formErr" hidden></p>
+      <div class="row"><button type="button" class="btn ghost" data-close>${t('back')}</button><button type="submit" class="btn" id="fSubmit">${t('submit')}</button></div>
+    </form>`);
+  $('#reservationForm').addEventListener('submit',submitReservationForm);
+  setTimeout(()=>$('#fName')&&$('#fName').focus(),50);
+}
+function setDialog(html){$('#dlgBody').innerHTML=`<button class="dlgx" data-close type="button" aria-label="${t('close')}">×</button>${html}`;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;}
+$('#dlgBody').addEventListener('click',event=>{if(event.target.closest('[data-close]'))$('#dlg').close()});
+$('#dlg').addEventListener('close',()=>{dialogMode='';});
+
+async function submitReservationForm(event){
+  event.preventDefault();const error=$('#formErr');const button=$('#fSubmit');error.hidden=true;
+  const name=$('#fName').value.trim();const email=$('#fEmail').value.trim();const whatsapp=$('#fWa').value.trim();const consent=$('#fConsent').checked;
+  const fail=message=>{error.textContent=message;error.hidden=false};
+  if(name.length<2)return fail(t('nameRequired'));
+  if(whatsapp.replace(/\D/g,'').length<9)return fail(t('waInvalid'));
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail(t('emailInvalid'));
+  if(!consent)return fail(t('consentRequired'));
+  const selectedNow=selectedSeats();if(!selectedNow.length)return fail(t('full'));
+  // Keep the same requestKey for every retry. If the first server call did
+  // commit but its response was delayed, the backend idempotency cache returns
+  // the original reservation instead of creating a duplicate.
+  const request={requestKey:activeRequestKey,name,email,whatsapp,consent,language:lang,code:access?access.code:'',seats:selectedNow.map(s=>s.id)};
+  button.disabled=true;button.textContent=t('processing');
+  try{
+    let result;
+    if(DEMO){result={ok:true,reservationId:'RSV-DEMO1234',reservationStatus:'CONFIRMED',checkInStatus:'NOT',name,blocks:groupSelection().map(g=>g.block.row+' '+g.block.section),seatCount:selectedNow.length,notificationStatus:'DEMO',event:state.event,arrivalText:t('arrivalText')};}
+    else {
+      const maxBusyRetries=3;
+      for(let attempt=0;attempt<=maxBusyRetries;attempt++){
+        result=await callServer('submitReservation',request);
+        if(!result||result.code!=='BUSY'||attempt===maxBusyRetries)break;
+        button.textContent=t('retrying');
+        const suggested=Number(result.retryAfterMs)||0;
+        const backoff=Math.min(5000,Math.max(900,suggested||1200*Math.pow(2,attempt)));
+        const jitter=Math.floor(Math.random()*650);
+        await new Promise(resolve=>setTimeout(resolve,backoff+jitter));
+      }
+    }
+    if(!result||!result.ok){button.disabled=false;button.textContent=t('submit');if(result&&result.code==='CONFLICT'){const conflictIds=Array.isArray(result.conflicts)?result.conflicts:[];const labels={left:'Left',center:'Center',right:'Right',center_left:'Center left',center_right:'Center right'};const conflictAreas=[...new Set(conflictIds.map(id=>{const seat=seatById.get(id);return seat?localizedBlockName(seat.row+' '+(labels[seat.section]||seat.section)):id;}))];selected.clear();$('#dlg').close();await loadStatus();toast(t('bookingConflict')+(conflictAreas.length?' '+conflictAreas.join(', '):'')+'.');return;}return fail(result&&result.code==='BUSY'?t('serverBusy'):translateServerMessage(result&&result.message));}
+    lastReservation=result;selected.clear();access=null;$('#dlg').close();await loadStatus();renderReservation(result);
+  }catch(error){button.disabled=false;button.textContent=t('submit');fail(t('network'));}
+}
+
+function renderReservation(reservation){
+  dialogMode='reservation';
+  const reservationState=String(reservation.reservationStatus).toUpperCase();const isPending=reservationState==='PENDING';const isCancelled=reservationState==='CANCELLED';const statusLabel=isCancelled?t('cancelled'):(isPending?t('pending'):t('confirmed'));const blocks=(reservation.blocks||[]).map(localizedBlockName).join(', ');const ev=reservation.event||state.event||{};
+  const displayDate=cleanDateLabel(lang==='en'?(ev.dateEn||ev.date):(ev.date||''));const displayTime=lang==='en'?(ev.timeEn||ev.time):(ev.time||'');const displayVenue=cleanVenueLabel(lang==='en'?(ev.venueEn||ev.venue):(ev.venue||''));const displayDress=lang==='en'?(ev.dresscodeEn||ev.dresscode):(ev.dresscode||'');
+  const arrivalMinutes=Number(ev.arrivalMinutes===undefined?30:ev.arrivalMinutes);
+  const arrival=lang==='en'?(arrivalMinutes?'Please arrive '+arrivalMinutes+' minutes before the performance for registration.':'Please follow the committee’s registration instructions.'):(arrivalMinutes?'Mohon datang '+arrivalMinutes+' menit sebelum pertunjukan untuk registrasi.':'Silakan mengikuti arahan registrasi dari panitia.');
+  const checkinState=String(reservation.checkInStatus||'NOT').toUpperCase();const checkinLabel=checkinState==='COMPLETED'?t('completed'):t('not');
+  const notifyStatus=String(reservation.notificationStatus||'FAILED').toUpperCase();
+  const notifyMessage=notifyStatus==='SENT'?t('notifySent'):(notifyStatus==='MANUAL'?t('notifyManual'):(notifyStatus==='DEMO'?t('notifyDemo'):(notifyStatus==='PROCESSING'?t('notifyProcessing'):(notifyStatus==='WAITING_QUOTA'?t('notifyQuota'):t('notifyFailed')))));
+  setDialog(`<h2>${t('success')}</h2><p class="sum">${t('reservationId')}: ${esc(reservation.reservationId||'')}</p>
+    <div class="ticket"><div class="k">${esc(ev.series||'Sastra on Stage 2027')}</div><div class="t">${esc(ev.title||'Oedipus')}</div>
+      <div class="statusline" style="justify-content:center"><span class="tag ${isCancelled?'pending':(isPending?'pending':'confirmed')}">${statusLabel}</span><span class="tag">${t('checkin')}: ${checkinLabel}</span></div>
+      <div class="oid">${esc(reservation.reservationId||'')}</div><div class="m">${esc(reservation.name||'')}</div>
+      <p style="margin:14px 0 5px;color:var(--muted);font-size:13px">${t('seatArea')}</p><strong style="font-size:19px">${esc(blocks||'-')}</strong>
+      <p style="margin:12px 0 4px;color:var(--muted);font-size:13px">${t('quantity')}</p><strong style="font-size:17px">${Number(reservation.seatCount)||0} ${t('seatsUnit')}</strong>
+    </div>
+    <h3 style="font:600 21px 'Cormorant Garamond',Georgia,serif;margin:16px 0 8px">${t('eventDetails')}</h3>
+    <div class="sm"><strong>${t('venue')}:</strong> ${esc(displayVenue)}<br><strong>${t('date')}:</strong> ${esc(displayDate)}<br><strong>${t('time')}:</strong> ${esc(displayTime)}<br><strong>${t('arrival')}:</strong> ${esc(arrival)}<br><strong>${t('dress')}:</strong> ${esc(displayDress)}</div>
+    ${isPending?`<p class="hint">${t('reservationPendingNotice')}</p>`:''}
+    <p class="hint">${notifyMessage}</p>
+    <div class="row"><button class="btn" data-close>${t('close')}</button></div>`);
+}
+
+window.addEventListener('resize',()=>{clearTimeout(resizeMapTimer);resizeMapTimer=setTimeout(rebuildMapForViewport,140)},{passive:true});
+function init(){applyTheme(theme);renderStatic();renderEventInfo();drawMap();renderLegend();renderAll();if(DEMO)$('#demo').hidden=false;const initialDelay=DEMO?0:Math.floor(Math.random()*CONFIG.pollJitterMs);setTimeout(()=>loadStatus().finally(schedulePoll),initialDelay);}
+init();
 </script>
 </body>
 </html>
