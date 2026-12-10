@@ -383,19 +383,27 @@ function blockMarkup(block){
   const bw=22,bh=22,by=Math.round((block.h-bh)/2),gap=4,xPlus=block.w-bw-7,xMinus=xPlus-bw-gap,txX=Math.round(xMinus/2);
   return `<g class="secblk t-${block.tier}${block.compact?' compact':''}" id="blk-${block.id}" data-blk="${block.id}" role="group" tabindex="0" transform="translate(${block.x} ${block.y})"><title></title><rect class="blk-bg" width="${block.w}" height="${block.h}" rx="7"/><text class="blk-tx" x="${txX}" y="20">${esc(label)}: ${block.seats.length}</text><g class="qbtn minus dis" data-blk="${block.id}" data-act="dec" role="button" tabindex="-1" transform="translate(${xMinus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">−</text></g><g class="qbtn plus" data-blk="${block.id}" data-act="inc" role="button" tabindex="0" transform="translate(${xPlus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">+</text></g></g>`;
 }
-function compactBlockLabel(block,count){
+function compactBlockLabel(block){
   const names={left:'Left',center:'Center',right:'Right',center_left:'Center Left',center_right:'Center Right'};
-  return block.row+'-'+(names[block.sectionKey]||block.section)+':'+count;
+  return block.row+'-'+(names[block.sectionKey]||block.section);
 }
-function setMobileBlockText(el,block,count){
-  const cx=Math.round(block.w/2);
-  if(block.compact){
-    const sub=block.sectionKey==='center_left'?'Left':'Right';
-    el.setAttribute('y',Math.round(block.h/2-3));
-    el.innerHTML=`<tspan x="${cx}" dy="0">${block.row}-Center</tspan><tspan x="${cx}" dy="12">${sub}:${count}</tspan>`;
+function setBlockText(el,block,count,isMobile){
+  const rem=lang==='id'?(count+' kursi tersisa'):(count+' seats remaining');
+  if(isMobile){
+    const cx=Math.round(block.w/2);
+    if(block.compact){
+      const sub=block.sectionKey==='center_left'?'Left':'Right';
+      el.setAttribute('y',16);
+      el.innerHTML=`<tspan x="${cx}" dy="0" font-size="9">${block.row}-Center</tspan><tspan x="${cx}" dy="11" font-size="9">${sub}</tspan><tspan x="${cx}" dy="11" font-size="8.5">${rem}</tspan>`;
+    }else{
+      el.setAttribute('y',21);
+      el.innerHTML=`<tspan x="${cx}" dy="0">${compactBlockLabel(block)}</tspan><tspan x="${cx}" dy="13" font-size="9">${rem}</tspan>`;
+    }
   }else{
-    el.setAttribute('y',Math.round(block.h/2+4));
-    el.textContent=compactBlockLabel(block,count);
+    const txX=Math.round((block.w-55)/2);
+    const label=localizedBlockName(block.row+' '+block.section);
+    el.setAttribute('y',14);
+    el.innerHTML=`<tspan x="${txX}" dy="0">${esc(label)}</tspan><tspan x="${txX}" dy="12" font-size="${block.compact?'8.5':'10'}">${rem}</tspan>`;
   }
 }
 
@@ -410,7 +418,7 @@ function hasAccess(seat){if(seat.tier==='lecturer')return !!access&&access.role=
 function canSelect(seat){return !seat.disabled&&!isTaken(seat)&&!isPhaseBlocked(seat)&&!isManualBlocked(seat)&&hasAccess(seat)}
 function seatState(seat){if(seat.disabled)return 'blocked';if(isTaken(seat))return 'sold';if(isPhaseBlocked(seat)||isManualBlocked(seat)&&!['lecturer','vip'].includes(seat.tier))return 'blocked';if(['lecturer','vip'].includes(seat.tier)&&!hasAccess(seat))return 'invite';return 'free'}
 function blockStats(block){const available=block.seats.filter(canSelect),chosen=block.seats.filter(s=>selected.has(s.id));const unchosen=available.filter(s=>!selected.has(s.id)).sort((a,b)=>a.number-b.number);const unavailable=block.seats.filter(s=>seatState(s)==='blocked'||seatState(s)==='invite');return {available:available.length,remaining:unchosen.length,chosen:chosen.length,next:unchosen[0]||null,last:chosen[chosen.length-1]||null,invite:block.seats.some(s=>seatState(s)==='invite'),allUnavailable:available.length===0&&unavailable.length>0,allTaken:block.seats.every(isTaken)}}
-function renderBlock(block){const el=blockElements.get(block.id);if(!el)return;const stats=blockStats(block);let cls='free';if(stats.allTaken)cls='sold';else if(stats.available===0)cls=stats.invite?'invite':'blocked';if(stats.invite&&stats.available>0)cls='invite';el.setAttribute('class',`secblk t-${block.tier}${block.compact?' compact':''} ${cls}${stats.chosen?' sel':''}`);const label=localizedBlockName(block.row+' '+block.section);const txEl=el.querySelector('.blk-tx');if(geometry.compact)setMobileBlockText(txEl,block,stats.remaining);else txEl.textContent=`${label}: ${stats.remaining}`;const dec=el.querySelector('.minus'),inc=el.querySelector('.plus');const limitMsg=selectionLimitMessage(block.tier);const canAdd=!!stats.next&&!limitMsg;if(dec){dec.classList.toggle('dis',!stats.last);dec.setAttribute('tabindex',stats.last?'0':'-1');dec.setAttribute('aria-label',t('minus')+' '+label)}if(inc){inc.classList.toggle('dis',!canAdd);inc.setAttribute('tabindex',canAdd?'0':'-1');inc.setAttribute('aria-disabled',String(!canAdd));inc.setAttribute('aria-label',t('add')+' '+label)}const aria=label+(block.disabled?' — '+t('blindSpot'):'')+', '+stats.available+' '+t('available')+(stats.chosen?', '+stats.chosen+' '+t('selected'):'');el.setAttribute('aria-label',aria);el.querySelector('title').textContent=aria;}
+function renderBlock(block){const el=blockElements.get(block.id);if(!el)return;const stats=blockStats(block);let cls='free';if(stats.allTaken)cls='sold';else if(stats.available===0)cls=stats.invite?'invite':'blocked';if(stats.invite&&stats.available>0)cls='invite';el.setAttribute('class',`secblk t-${block.tier}${block.compact?' compact':''} ${cls}${stats.chosen?' sel':''}`);const label=localizedBlockName(block.row+' '+block.section);setBlockText(el.querySelector('.blk-tx'),block,stats.remaining,geometry.compact);const dec=el.querySelector('.minus'),inc=el.querySelector('.plus');const limitMsg=selectionLimitMessage(block.tier);const canAdd=!!stats.next&&!limitMsg;if(dec){dec.classList.toggle('dis',!stats.last);dec.setAttribute('tabindex',stats.last?'0':'-1');dec.setAttribute('aria-label',t('minus')+' '+label)}if(inc){inc.classList.toggle('dis',!canAdd);inc.setAttribute('tabindex',canAdd?'0':'-1');inc.setAttribute('aria-disabled',String(!canAdd));inc.setAttribute('aria-label',t('add')+' '+label)}const aria=label+(block.disabled?' — '+t('blindSpot'):'')+', '+stats.available+' '+t('available')+(stats.chosen?', '+stats.chosen+' '+t('selected'):'');el.setAttribute('aria-label',aria);el.querySelector('title').textContent=aria;}
 function refreshBlocks(){blocks.forEach(renderBlock)}
 function selectedSeats(){return [...selected].map(id=>seatById.get(id)).filter(Boolean).sort((a,b)=>a.row.localeCompare(b.row)||a.number-b.number)}
 function selectionLimitMessage(tier){
