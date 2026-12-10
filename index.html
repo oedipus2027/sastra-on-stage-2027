@@ -26,7 +26,7 @@ header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px s
 <body>
 <header>
   <div class="wrap headrow">
-    <div>
+    <div style="width:100%">
       <div class="tools">
         <div class="seg" id="segTheme" role="group" aria-label="Tema">
           <button type="button" data-theme="dark">Gelap</button><button type="button" data-theme="light">Terang</button><button type="button" data-theme="system">Sistem</button>
@@ -35,9 +35,8 @@ header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px s
           <button type="button" data-lang="id">ID</button><button type="button" data-lang="en">EN</button>
         </div>
       </div>
-      <div class="kicker" id="series">Sastra on Stage 2027</div>
-      <h1 id="title">Oedipus</h1>
-      <div class="meta"><span id="date">Sabtu, 23 Januari 2027 · 13.00 WIB</span><span id="venue">Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi</span></div>
+      <img src="./header.jpg.png" alt="Sastra on Stage 2027: Oedipus" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:12px;border:1px solid var(--line)">
+      <div hidden><span id="series"></span><span id="title"></span><span id="date"></span><span id="venue"></span></div>
     </div>
   </div>
 </header>
@@ -385,8 +384,19 @@ function blockMarkup(block){
   return `<g class="secblk t-${block.tier}${block.compact?' compact':''}" id="blk-${block.id}" data-blk="${block.id}" role="group" tabindex="0" transform="translate(${block.x} ${block.y})"><title></title><rect class="blk-bg" width="${block.w}" height="${block.h}" rx="7"/><text class="blk-tx" x="${txX}" y="20">${esc(label)}: ${block.seats.length}</text><g class="qbtn minus dis" data-blk="${block.id}" data-act="dec" role="button" tabindex="-1" transform="translate(${xMinus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">−</text></g><g class="qbtn plus" data-blk="${block.id}" data-act="inc" role="button" tabindex="0" transform="translate(${xPlus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">+</text></g></g>`;
 }
 function compactBlockLabel(block,count){
-  const short={left:'L',center:'C',right:'R',center_left:'CL',center_right:'CR'}[block.sectionKey]||'S';
-  return block.row+'-'+short+':'+count;
+  const names={left:'Left',center:'Center',right:'Right',center_left:'Center Left',center_right:'Center Right'};
+  return block.row+'-'+(names[block.sectionKey]||block.section)+':'+count;
+}
+function setMobileBlockText(el,block,count){
+  const cx=Math.round(block.w/2);
+  if(block.compact){
+    const sub=block.sectionKey==='center_left'?'Left':'Right';
+    el.setAttribute('y',Math.round(block.h/2-3));
+    el.innerHTML=`<tspan x="${cx}" dy="0">${block.row}-Center</tspan><tspan x="${cx}" dy="12">${sub}:${count}</tspan>`;
+  }else{
+    el.setAttribute('y',Math.round(block.h/2+4));
+    el.textContent=compactBlockLabel(block,count);
+  }
 }
 
 function drawMap(){
@@ -400,7 +410,7 @@ function hasAccess(seat){if(seat.tier==='lecturer')return !!access&&access.role=
 function canSelect(seat){return !seat.disabled&&!isTaken(seat)&&!isPhaseBlocked(seat)&&!isManualBlocked(seat)&&hasAccess(seat)}
 function seatState(seat){if(seat.disabled)return 'blocked';if(isTaken(seat))return 'sold';if(isPhaseBlocked(seat)||isManualBlocked(seat)&&!['lecturer','vip'].includes(seat.tier))return 'blocked';if(['lecturer','vip'].includes(seat.tier)&&!hasAccess(seat))return 'invite';return 'free'}
 function blockStats(block){const available=block.seats.filter(canSelect),chosen=block.seats.filter(s=>selected.has(s.id));const unchosen=available.filter(s=>!selected.has(s.id)).sort((a,b)=>a.number-b.number);const unavailable=block.seats.filter(s=>seatState(s)==='blocked'||seatState(s)==='invite');return {available:available.length,remaining:unchosen.length,chosen:chosen.length,next:unchosen[0]||null,last:chosen[chosen.length-1]||null,invite:block.seats.some(s=>seatState(s)==='invite'),allUnavailable:available.length===0&&unavailable.length>0,allTaken:block.seats.every(isTaken)}}
-function renderBlock(block){const el=blockElements.get(block.id);if(!el)return;const stats=blockStats(block);let cls='free';if(stats.allTaken)cls='sold';else if(stats.available===0)cls=stats.invite?'invite':'blocked';if(stats.invite&&stats.available>0)cls='invite';el.setAttribute('class',`secblk t-${block.tier}${block.compact?' compact':''} ${cls}${stats.chosen?' sel':''}`);const label=localizedBlockName(block.row+' '+block.section);el.querySelector('.blk-tx').textContent=geometry.compact?compactBlockLabel(block,stats.remaining):`${label}: ${stats.remaining}`;const dec=el.querySelector('.minus'),inc=el.querySelector('.plus');const limitMsg=selectionLimitMessage(block.tier);const canAdd=!!stats.next&&!limitMsg;if(dec){dec.classList.toggle('dis',!stats.last);dec.setAttribute('tabindex',stats.last?'0':'-1');dec.setAttribute('aria-label',t('minus')+' '+label)}if(inc){inc.classList.toggle('dis',!canAdd);inc.setAttribute('tabindex',canAdd?'0':'-1');inc.setAttribute('aria-disabled',String(!canAdd));inc.setAttribute('aria-label',t('add')+' '+label)}const aria=label+(block.disabled?' — '+t('blindSpot'):'')+', '+stats.available+' '+t('available')+(stats.chosen?', '+stats.chosen+' '+t('selected'):'');el.setAttribute('aria-label',aria);el.querySelector('title').textContent=aria;}
+function renderBlock(block){const el=blockElements.get(block.id);if(!el)return;const stats=blockStats(block);let cls='free';if(stats.allTaken)cls='sold';else if(stats.available===0)cls=stats.invite?'invite':'blocked';if(stats.invite&&stats.available>0)cls='invite';el.setAttribute('class',`secblk t-${block.tier}${block.compact?' compact':''} ${cls}${stats.chosen?' sel':''}`);const label=localizedBlockName(block.row+' '+block.section);const txEl=el.querySelector('.blk-tx');if(geometry.compact)setMobileBlockText(txEl,block,stats.remaining);else txEl.textContent=`${label}: ${stats.remaining}`;const dec=el.querySelector('.minus'),inc=el.querySelector('.plus');const limitMsg=selectionLimitMessage(block.tier);const canAdd=!!stats.next&&!limitMsg;if(dec){dec.classList.toggle('dis',!stats.last);dec.setAttribute('tabindex',stats.last?'0':'-1');dec.setAttribute('aria-label',t('minus')+' '+label)}if(inc){inc.classList.toggle('dis',!canAdd);inc.setAttribute('tabindex',canAdd?'0':'-1');inc.setAttribute('aria-disabled',String(!canAdd));inc.setAttribute('aria-label',t('add')+' '+label)}const aria=label+(block.disabled?' — '+t('blindSpot'):'')+', '+stats.available+' '+t('available')+(stats.chosen?', '+stats.chosen+' '+t('selected'):'');el.setAttribute('aria-label',aria);el.querySelector('title').textContent=aria;}
 function refreshBlocks(){blocks.forEach(renderBlock)}
 function selectedSeats(){return [...selected].map(id=>seatById.get(id)).filter(Boolean).sort((a,b)=>a.row.localeCompare(b.row)||a.number-b.number)}
 function selectionLimitMessage(tier){
