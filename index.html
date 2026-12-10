@@ -385,19 +385,6 @@ function blockMarkup(block){
   return `<g class="secblk t-${block.tier}${block.compact?' compact':''}" id="blk-${block.id}" data-blk="${block.id}" role="group" tabindex="0" transform="translate(${block.x} ${block.y})"><title></title><rect class="blk-bg" width="${block.w}" height="${block.h}" rx="7"/><text class="blk-tx" x="${txX}" y="20">${esc(label)}: ${block.seats.length}</text><g class="qbtn minus dis" data-blk="${block.id}" data-act="dec" role="button" tabindex="-1" transform="translate(${xMinus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">−</text></g><g class="qbtn plus" data-blk="${block.id}" data-act="inc" role="button" tabindex="0" transform="translate(${xPlus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">+</text></g></g>`;
 }
 function compactBlockLabel(block,count){
-  const names = {
-    left: 'Left',
-    center: 'Center',
-    right: 'Right',
-    center_left: 'Center-Left',
-    center_right: 'Center-Right',
-    full: 'Full-Row'
-  };
-
-  const label = names[block.sectionKey] || 'Section';
-
-  return `${block.row}-${label}:${count}`;
-}
   const short={left:'L',center:'C',right:'R',center_left:'CL',center_right:'CR'}[block.sectionKey]||'S';
   return block.row+'-'+short+':'+count;
 }
