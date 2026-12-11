@@ -384,7 +384,9 @@ function blockMarkup(block){
   return `<g class="secblk t-${block.tier}${block.compact?' compact':''}" id="blk-${block.id}" data-blk="${block.id}" role="group" tabindex="0" transform="translate(${block.x} ${block.y})"><title></title><rect class="blk-bg" width="${block.w}" height="${block.h}" rx="7"/><text class="blk-tx" x="${txX}" y="20">${esc(label)}: ${block.seats.length}</text><g class="qbtn minus dis" data-blk="${block.id}" data-act="dec" role="button" tabindex="-1" transform="translate(${xMinus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">−</text></g><g class="qbtn plus" data-blk="${block.id}" data-act="inc" role="button" tabindex="0" transform="translate(${xPlus} ${by})"><rect width="${bw}" height="${bh}" rx="5"/><text x="${bw/2}" y="${bh-5}">+</text></g></g>`;
 }
 function compactBlockLabel(block){
-  const names={left:'Left',center:'Center',right:'Right',center_left:'Center Left',center_right:'Center Right'};
+  const names=lang==='id'
+    ? {left:'Kiri',center:'Tengah',right:'Kanan',center_left:'Tengah Kiri',center_right:'Tengah Kanan'}
+    : {left:'Left',center:'Center',right:'Right',center_left:'Center Left',center_right:'Center Right'};
   return block.row+'-'+(names[block.sectionKey]||block.section);
 }
 function setBlockText(el,block,count,isMobile){
@@ -392,9 +394,12 @@ function setBlockText(el,block,count,isMobile){
   if(isMobile){
     const cx=Math.round(block.w/2);
     if(block.compact){
-      const sub=block.sectionKey==='center_left'?'Left':'Right';
+      const mid=lang==='id'?'Tengah':'Center';
+      const sub=lang==='id'
+        ? (block.sectionKey==='center_left'?'Kiri':'Kanan')
+        : (block.sectionKey==='center_left'?'Left':'Right');
       el.setAttribute('y',16);
-      el.innerHTML=`<tspan x="${cx}" dy="0" font-size="9">${block.row}-Center</tspan><tspan x="${cx}" dy="11" font-size="9">${sub}</tspan><tspan x="${cx}" dy="11" font-size="8.5">${rem}</tspan>`;
+      el.innerHTML=`<tspan x="${cx}" dy="0" font-size="9">${block.row}-${mid}</tspan><tspan x="${cx}" dy="11" font-size="9">${sub}</tspan><tspan x="${cx}" dy="11" font-size="8.5">${rem}</tspan>`;
     }else{
       el.setAttribute('y',21);
       el.innerHTML=`<tspan x="${cx}" dy="0">${compactBlockLabel(block)}</tspan><tspan x="${cx}" dy="13" font-size="9">${rem}</tspan>`;
