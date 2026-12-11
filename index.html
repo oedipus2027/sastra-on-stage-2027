@@ -225,8 +225,8 @@ function translateServerMessage(message){
     'Pilih minimal satu area kursi.':'Choose at least one seat area.',
     'Baris A tidak tersedia untuk reservasi.':'Row A is unavailable for reservations.',
     'Area Thebes baru dibuka pada fase Public.':'Public seating opens during the Public phase.',
-    'Delphi (D Center) memerlukan kode DOSEN101.':'D Center requires the Delphi access code.',
-    'Corinth (E Center) memerlukan kode VIP141.':'E Center requires the Corinth access code.',
+    'Delphi (D Center) memerlukan kode akses Delphi.':'D Center requires the Delphi access code.',
+    'Corinth (E Center) memerlukan kode akses Corinth.':'E Center requires the Corinth access code.',
     'D Center dan E Center harus dipesan dalam reservasi terpisah.':'D Center and E Center must be reserved separately.',
     'Server sedang memproses reservasi lain. Silakan coba kembali.':'The server is processing other reservations. Please try again.',
     'Reservasi sedang ditutup oleh panitia.':'Reservations have been closed by the organizer.',
@@ -236,8 +236,6 @@ function translateServerMessage(message){
     'Jumlah kursi dalam satu reservasi melebihi batas sistem.':'The number of seats in one booking exceeds the system limit.',
     'Pilih minimal satu area kursi.':'Choose at least one seat area.',
     'Baris A tidak tersedia untuk reservasi.':'Row A is unavailable for booking.',
-    'Delphi (D Center) memerlukan kode DOSEN101.':'D Center requires the DOSEN101 access code.',
-    'Corinth (E Center) memerlukan kode VIP141.':'E Center requires the VIP141 access code.',
     'D Center dan E Center harus dipesan dalam reservasi terpisah.':'D Center and E Center must be booked separately.',
     'Ada lokasi kursi yang tidak dikenal. Muat ulang halaman.':'One or more seat areas are not recognised. Reload the map.',
     'Baris A tidak tersedia untuk reservasi.':'Row A is not available.',
@@ -478,7 +476,7 @@ $('#segTheme').addEventListener('click',event=>{const b=event.target.closest('bu
 $('#codeToggle').addEventListener('click',()=>{if(access){access=null;selected.forEach(id=>{const s=seatById.get(id);if(s&&['lecturer','vip'].includes(s.tier))selected.delete(id)});$('#codeForm').hidden=true;$('#codeInput').value='';$('#codeMsg').hidden=true;$('#codeToggle').textContent=t('codeToggle');renderAll();return;}$('#codeForm').hidden=!$('#codeForm').hidden;if(!$('#codeForm').hidden)$('#codeInput').focus()});
 $('#clearCode').addEventListener('click',()=>{$('#codeToggle').click()});
 $('#codeForm').addEventListener('submit',async event=>{event.preventDefault();const code=$('#codeInput').value.trim();if(!code)return;const button=$('#codeGo');button.disabled=true;try{const result=DEMO?demoCheckCode(code):await callServer('checkCode',code);if(result&&result.ok){access={code:result.code,role:result.role,allowedSeats:result.allowedSeats||[]};$('#codeMsg').hidden=false;$('#codeMsg').textContent=access.role==='lecturer'?t('codeLecturer'):t('codeVip');$('#codeMsg').style.color='var(--success)';$('#codeForm').hidden=true;$('#codeToggle').textContent=t('remove');renderAll();}else{$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}}catch(error){$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}finally{button.disabled=false}});
-function demoCheckCode(code){const normalized=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(normalized==='DOSEN101')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'D'+(i+6))};if(normalized==='VIP141')return{ok:true,code:normalized,role:'vip',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};return{ok:false}}
+function demoCheckCode(code){const normalized=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(normalized==='APOLLO')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'D'+(i+6))};if(normalized==='SOVEREIGN')return{ok:true,code:normalized,role:'vip',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};return{ok:false}}
 
 async function loadStatus(){
   try{
