@@ -41,7 +41,6 @@ header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px s
   </div>
 </header>
 
-
 <main class="wrap">
   <div class="layout">
     <section>
@@ -50,12 +49,12 @@ header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px s
       <div id="closed" class="message warning" hidden></div>
       <div class="card">
         <div class="toolbar">
-  <div class="left"><span id="lblPhase">Fase pemesanan</span><span class="pill" id="phasePill">Loading</span></div>
-  <div class="zoom"><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zIn" type="button" aria-label="Zoom in">+</button></div>
-  <div id="seatInfo" style="width:100%;font-size:13px;color:var(--muted)"><strong style="color:var(--ink)">Informasi Kursi:</strong> Keluarga - Athens / Dosen - Delphi / VIP - Corinth</div>
-</div>
-<div class="mapscroll" id="mapscroll"><svg id="map" class="loading" viewBox="0 0 820 620" role="group" aria-label="Denah kursi teater"></svg></div>
-<ul class="legend" id="legend"></ul>
+          <div class="left"><span id="lblPhase">Fase pemesanan</span><span class="pill" id="phasePill">Loading</span></div>
+          <div class="zoom"><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zIn" type="button" aria-label="Zoom in">+</button></div>
+          <div id="seatInfo" style="width:100%;font-size:13px;color:var(--muted)"><strong style="color:var(--ink)">Informasi Kursi:</strong> Keluarga - Athens / Dosen - Delphi / VIP - Corinth</div>
+        </div>
+        <div class="mapscroll" id="mapscroll"><svg id="map" class="loading" viewBox="0 0 820 620" role="group" aria-label="Denah kursi teater"></svg></div>
+        <ul class="legend" id="legend"></ul>
       </div>
     </section>
 
@@ -85,11 +84,8 @@ header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px s
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
 
 <script>
-/* Set apiUrl when this page is hosted outside Apps Script. Use the deployed /exec URL. */
 const CONFIG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbx_84yHP300EVgH6ZYy7-puauKY4poW4Cim61SmMY6CfiORQCsb7qZrHFueGEaiFow7/exec',
-  // Apps Script does not provide browser WebSockets. Use adaptive polling:
-  // faster while seats are selected/checkout is open, slower while browsing.
   pollActiveMs: 8000,
   pollIdleMs: 20000,
   pollJitterMs: 3000,
@@ -105,7 +101,7 @@ const DEFAULT_LAYOUT = [
   ]})),
   ...['D','E'].map(row => ({ row, total:20, tier:'family', hasEntrance:false, sections:[
     {key:'left',label:'Left',count:5,seats:[1,2,3,4,5].map(n=>row+n)},
-    {key:'center',label:'Center',count:10,tier:row==='D'?'lecturer':'vip',seats:[6,7,8,9,10,11,12,13,14,15].map(n=>row+n)},
+    {key:'center',label:'Center',count:10,tier:row==='D'?'vip':'lecturer',seats:[6,7,8,9,10,11,12,13,14,15].map(n=>row+n)},
     {key:'right',label:'Right',count:5,seats:[16,17,18,19,20].map(n=>row+n)}
   ]})),
   ...['F','G','H','I'].map(row => ({ row, total:14, tier:row==='F'||row==='G'?'family':'public', hasEntrance:true, sections:[
@@ -128,7 +124,7 @@ const TEXT = {
     legendFamily:'Athens (B–G)',legendPublic:'Thebes (H–L)',selected:'Dipilih',taken:'Sudah direservasi',blocked:'Tidak tersedia',blindSpot:'Blind spot — pandangan terhalang',blindSpotNote:'Mohon maaf, bagian tengah kiri dan kanan baris F dan G ditutup karena blind spot (pandangan terhalang).',needsCode:'Memerlukan kode akses',
     codeToggle:'Punya kode akses?',codePlaceholder:'Masukkan kode akses',apply:'Terapkan',remove:'Hapus',codeApplied:' — akses aktif',codeInvalid:'Kode akses tidak valid.',codeLecturer:'Kode akses Delphi diterapkan.',codeVip:'Kode akses Corinth diterapkan.',
     add:'Tambah kursi',minus:'Kurangi kursi',available:'tersedia',seats:'kursi',closed:'Reservasi sedang ditutup.',loading:'Memuat…',demo:'Mode pratinjau: reservasi tidak disimpan dan notifikasi tidak dikirim. Hubungkan halaman ke backend sebelum digunakan publik.',
-    network:'Tidak dapat memuat status kursi. Periksa koneksi dan muat ulang halaman.',chooseCodeLecturer:'D Center memerlukan kode akses Delphi.',chooseCodeVip:'E Center memerlukan kode akses Corinth.',full:'Blok ini sudah penuh atau tidak tersedia.',
+    network:'Tidak dapat memuat status kursi. Periksa koneksi dan muat ulang halaman.',chooseCodeLecturer:'E Center memerlukan kode akses Delphi.',chooseCodeVip:'D Center memerlukan kode akses Corinth.',full:'Blok ini sudah penuh atau tidak tersedia.',
     details:'Data reservasi',name:'Nama lengkap',contact:'Kontak untuk konfirmasi',email:'Alamat email',whatsapp:'Nomor WhatsApp (wajib)',emailOption:'Email',whatsappOption:'WhatsApp',
     consent:'Saya menyetujui penggunaan nomor WhatsApp wajib dan alamat email (jika diisi) untuk konfirmasi reservasi serta informasi acara.',submit:'Konfirmasi reservasi',back:'Kembali',processing:'Memproses…',
     nameRequired:'Masukkan nama lengkap.',contactRequired:'Pilih metode konfirmasi.',emailInvalid:'Masukkan alamat email yang valid.',waInvalid:'Masukkan nomor WhatsApp aktif.',consentRequired:'Persetujuan diperlukan untuk mengirim konfirmasi.',
@@ -147,7 +143,7 @@ const TEXT = {
     legendFamily:'Athens (B–G)',legendPublic:'Thebes (H–L)',selected:'Selected',taken:'Already reserved',blocked:'Unavailable',blindSpot:'Blind spot — obstructed view',blindSpotNote:'We apologize, the center-left and center-right sections of rows F and G are closed due to obstructed views.',needsCode:'Access code required',
     codeToggle:'Have an access code?',codePlaceholder:'Enter access code',apply:'Apply',remove:'Remove',codeApplied:' — access enabled',codeInvalid:'Invalid access code.',codeLecturer:'Delphi access code applied.',codeVip:'Corinth access code applied.',
     add:'Add seats',minus:'Remove seats',available:'available',seats:'seats',closed:'Reservations are currently closed.',loading:'Loading…',demo:'Preview mode: reservations are not saved and notifications are not sent. Connect the page to the backend before public use.',
-    network:'Unable to load seat availability. Check your connection and reload the page.',chooseCodeLecturer:'D Center requires a Delphi access code.',chooseCodeVip:'E Center requires a Corinth access code.',full:'This block is full or unavailable.',
+    network:'Unable to load seat availability. Check your connection and reload the page.',chooseCodeLecturer:'E Center requires a Delphi access code.',chooseCodeVip:'D Center requires a Corinth access code.',full:'This block is full or unavailable.',
     details:'Reservation details',name:'Full name',contact:'Contact details',email:'Email address',whatsapp:'WhatsApp number (required)',emailOption:'Email',whatsappOption:'WhatsApp',
     consent:'I agree that my required WhatsApp number and optional email may be used for reservation confirmation and event-related information.',submit:'Confirm reservation',back:'Back',processing:'Processing…',
     nameRequired:'Enter your full name.',contactRequired:'Choose a confirmation method.',emailInvalid:'Enter a valid email address.',waInvalid:'Enter an active WhatsApp number.',consentRequired:'Consent is required to send the confirmation.',
@@ -179,7 +175,7 @@ let blockById = new Map(blocks.map(b=>[b.id,b]));
 let blockElements = new Map();
 let selected = new Set();
 let access = null;
-let state = {open:false,phase:'loading',phaseLabel:'Loading',taken:[],blocked:['A'],phaseBlocked:[],event:{series:'Sastra on Stage 2027',title:'Oedipus',date:'Sabtu, 23 Januari 2027',dateEn:'Saturday, 23 January 2027',time:'13.00 WIB',timeEn:'1:00 PM WIB',venue:'Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi',venueEn:'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi',organizer:'Lab Teater · Sastra Inggris, Universitas Gunadarma',organizerEn:'Theatre Laboratory · English Literature, Gunadarma University',dresscode:'Merah, putih, hitam, dan emas. Dress code ini tidak wajib; hanya ajakan opsional untuk memeriahkan suasana acara.',dresscodeEn:'Red, white, black, and gold. The dress code is optional and simply intended to add to the event atmosphere.',arrivalMinutes:30}};
+let state = {open:false,phase:'loading',phaseLabel:'Loading',taken:[],blocked:['A'],phaseBlocked:[],event:{series:'Sastra on Stage 2027',title:'Oedipus',date:'Sabtu, 23 Januari 2027',dateEn:'Saturday, 23 January 2027',time:'13.00 WIB',timeEn:'13.00 WIB',venue:'Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi',venueEn:'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi',organizer:'Lab Teater · Sastra Inggris, Universitas Gunadarma',organizerEn:'Theatre Laboratory · English Literature, Gunadarma University',dresscode:'Hitam dan putih dengan aksen merah atau emas.',dresscodeEn:'Black and white with an accent of red or gold.',arrivalMinutes:30}};
 let eventSignature = '';
 let zoom = 1;
 let pollTimer = null;
@@ -225,8 +221,8 @@ function translateServerMessage(message){
     'Pilih minimal satu area kursi.':'Choose at least one seat area.',
     'Baris A tidak tersedia untuk reservasi.':'Row A is unavailable for reservations.',
     'Area Thebes baru dibuka pada fase Public.':'Public seating opens during the Public phase.',
-    'Delphi (D Center) memerlukan kode akses Delphi.':'D Center requires the Delphi access code.',
-    'Corinth (E Center) memerlukan kode akses Corinth.':'E Center requires the Corinth access code.',
+    'Corinth (D Center) memerlukan kode akses Corinth.':'D Center requires the Corinth access code.',
+    'Delphi (E Center) memerlukan kode akses Delphi.':'E Center requires the Delphi access code.',
     'D Center dan E Center harus dipesan dalam reservasi terpisah.':'D Center and E Center must be reserved separately.',
     'Server sedang memproses reservasi lain. Silakan coba kembali.':'The server is processing other reservations. Please try again.',
     'Reservasi sedang ditutup oleh panitia.':'Reservations have been closed by the organizer.',
@@ -234,11 +230,7 @@ function translateServerMessage(message){
     'Konfirmasi WhatsApp belum tersedia. Silakan pilih Email atau hubungi panitia.':'WhatsApp confirmation is not configured yet. Please choose email or contact the organizer.',
     'Terlalu banyak percobaan reservasi dari kontak ini. Coba kembali dalam 10 menit.':'Too many reservation attempts from this contact. Please try again in 10 minutes.',
     'Jumlah kursi dalam satu reservasi melebihi batas sistem.':'The number of seats in one booking exceeds the system limit.',
-    'Pilih minimal satu area kursi.':'Choose at least one seat area.',
-    'Baris A tidak tersedia untuk reservasi.':'Row A is unavailable for booking.',
-    'D Center dan E Center harus dipesan dalam reservasi terpisah.':'D Center and E Center must be booked separately.',
     'Ada lokasi kursi yang tidak dikenal. Muat ulang halaman.':'One or more seat areas are not recognised. Reload the map.',
-    'Baris A tidak tersedia untuk reservasi.':'Row A is not available.',
     'Mohon maaf, area tengah baris F dan G tidak tersedia karena blind spot (pandangan terhalang).':'We apologize, the center sections of rows F and G are unavailable because of obstructed views.',
     'Reservasi belum dapat disimpan. Silakan coba kembali.':'Your booking could not be saved. Please try again.',
     'Status pemesanan tidak valid.':'Invalid booking status.',
@@ -476,12 +468,12 @@ $('#segTheme').addEventListener('click',event=>{const b=event.target.closest('bu
 $('#codeToggle').addEventListener('click',()=>{if(access){access=null;selected.forEach(id=>{const s=seatById.get(id);if(s&&['lecturer','vip'].includes(s.tier))selected.delete(id)});$('#codeForm').hidden=true;$('#codeInput').value='';$('#codeMsg').hidden=true;$('#codeToggle').textContent=t('codeToggle');renderAll();return;}$('#codeForm').hidden=!$('#codeForm').hidden;if(!$('#codeForm').hidden)$('#codeInput').focus()});
 $('#clearCode').addEventListener('click',()=>{$('#codeToggle').click()});
 $('#codeForm').addEventListener('submit',async event=>{event.preventDefault();const code=$('#codeInput').value.trim();if(!code)return;const button=$('#codeGo');button.disabled=true;try{const result=DEMO?demoCheckCode(code):await callServer('checkCode',code);if(result&&result.ok){access={code:result.code,role:result.role,allowedSeats:result.allowedSeats||[]};$('#codeMsg').hidden=false;$('#codeMsg').textContent=access.role==='lecturer'?t('codeLecturer'):t('codeVip');$('#codeMsg').style.color='var(--success)';$('#codeForm').hidden=true;$('#codeToggle').textContent=t('remove');renderAll();}else{$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}}catch(error){$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}finally{button.disabled=false}});
-function demoCheckCode(code){const normalized=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(normalized==='APOLLO')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'D'+(i+6))};if(normalized==='SOVEREIGN')return{ok:true,code:normalized,role:'vip',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};return{ok:false}}
+function demoCheckCode(code){const normalized=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(normalized==='SOVEREIGN')return{ok:true,code:normalized,role:'vip',allowedSeats:Array.from({length:10},(_,i)=>'D'+(i+6))};if(normalized==='APOLLO')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};return{ok:false}}
 
 async function loadStatus(){
   try{
     let result;
-    if(DEMO){result={ok:true,open:true,phase:'publik',phaseLabel:lang==='id'?'Pratinjau lokal':'Local preview',layout:DEFAULT_LAYOUT,blocked:['A'],phaseBlocked:[],taken:[],event:{series:'Sastra on Stage 2027',title:'Oedipus',date:'Sabtu, 23 Januari 2027',dateEn:'Saturday, 23 January 2027',time:'13.00 WIB',timeEn:'1:00 PM WIB',venue:'Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi',venueEn:'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi',organizer:'Lab Teater · Sastra Inggris, Universitas Gunadarma',organizerEn:'Theatre Laboratory · English Literature, Gunadarma University',dresscode:'Merah, putih, hitam, dan emas. Dress code ini tidak wajib; hanya ajakan opsional untuk memeriahkan suasana acara.',dresscodeEn:'Red, white, black, and gold. The dress code is optional and simply intended to add to the event atmosphere.',arrivalMinutes:30}};}
+    if(DEMO){result={ok:true,open:true,phase:'publik',phaseLabel:lang==='id'?'Pratinjau lokal':'Local preview',layout:DEFAULT_LAYOUT,blocked:['A'],phaseBlocked:[],taken:[],event:{series:'Sastra on Stage 2027',title:'Oedipus',date:'Sabtu, 23 Januari 2027',dateEn:'Saturday, 23 January 2027',time:'13.00 WIB',timeEn:'13.00 WIB',venue:'Ruang J166, Universitas Gunadarma Kampus J1, Kalimalang, Bekasi',venueEn:'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi',organizer:'Lab Teater · Sastra Inggris, Universitas Gunadarma',organizerEn:'Theatre Laboratory · English Literature, Gunadarma University',dresscode:'Hitam dan putih dengan aksen merah atau emas.',dresscodeEn:'Black and white with an accent of red or gold.',arrivalMinutes:30}};}
     else result=await callServer('getState');
     if(!result||!result.ok)throw new Error('Invalid state response');
     state=result;
@@ -545,9 +537,6 @@ async function submitReservationForm(event){
   if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail(t('emailInvalid'));
   if(!consent)return fail(t('consentRequired'));
   const selectedNow=selectedSeats();if(!selectedNow.length)return fail(t('full'));
-  // Keep the same requestKey for every retry. If the first server call did
-  // commit but its response was delayed, the backend idempotency cache returns
-  // the original reservation instead of creating a duplicate.
   const request={requestKey:activeRequestKey,name,email,whatsapp,consent,language:lang,code:access?access.code:'',seats:selectedNow.map(s=>s.id)};
   button.disabled=true;button.textContent=t('processing');
   try{
