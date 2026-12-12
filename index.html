@@ -27,6 +27,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
 @media(max-width:700px){.wrap{width:min(100% - 26px,1240px)}header{padding:20px 0 16px}.headrow{display:block}.tools{justify-content:flex-start;margin-bottom:13px;gap:6px}.layout{gap:13px;padding:13px 0 24px}.panel{position:static;padding:15px}.meta{font-size:12.5px;gap:3px 12px}.meta span{min-width:0;overflow-wrap:anywhere}.kicker{font-size:10px}h1{font-size:clamp(38px,12vw,52px);margin:5px 0 8px}.card{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.16)}.toolbar{padding:9px 11px;gap:8px}.toolbar .left{font-size:12px;gap:7px}.pill{font-size:11px;padding:3px 9px}.zoom{display:none}.mapscroll{overflow:hidden;padding:7px 4px 5px;touch-action:pan-y}.mapscroll svg#map{width:100%;min-width:0;height:auto;display:block}.mapfooter{padding:11px 12px 13px;gap:9px}.seat-info{font-size:12.5px;padding:7px 10px}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;font-size:11.5px}.legend li{gap:7px;min-width:0}.legend .chip{width:14px;height:14px}.panel h2{font-size:23px}.btn{min-height:44px}.btn.sm{min-height:40px}.qtyctl button{width:36px;height:36px}.code input,.field input{font-size:16px;min-height:44px}.seg button{min-height:36px;padding:7px 10px}footer{padding:0 0 92px}.contact-box{width:100%;justify-content:center;text-align:center;padding:11px 14px;font-size:14.5px}.contact-box a{font-size:16px}.bar{padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:7px}.bar-head{align-items:flex-start}.bar-head span{font-size:11px;max-width:58%;overflow-wrap:anywhere}.bar-instruction{max-width:none!important;white-space:normal!important;text-align:right}.bar-groups{grid-template-columns:repeat(2,minmax(0,1fr));max-height:22vh}.bar-item{padding:4px 5px}.bar-item .bar-name{font-size:11px}.bar-item .qtyctl button{width:38px;height:38px}.bar .btn{min-height:46px;padding:10px 13px;font-size:14px}.toast{bottom:calc(72px + env(safe-area-inset-bottom));font-size:13px}}
 @media(max-width:380px){.bar-groups{grid-template-columns:1fr;max-height:20vh}.wrap{width:calc(100% - 18px)}.legend{font-size:10.5px;gap:7px 8px}.legend .chip{width:12px;height:12px}.toolbar .left{font-size:11px}.meta{font-size:11.5px}.bar span{max-width:58%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.seat-info-top{margin:10px 12px 0}
 </style>
 </head>
 <body>
@@ -46,7 +47,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
     </div>
   </div>
 </header>
-
+ 
 <main class="wrap">
   <div class="layout">
     <section>
@@ -58,14 +59,14 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
           <div class="left"><span id="lblPhase">Fase pemesanan</span><span class="pill" id="phasePill">Loading</span></div>
           <div class="zoom"><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zIn" type="button" aria-label="Zoom in">+</button></div>
         </div>
+        <div class="seat-info seat-info-top" id="seatInfo"><strong style="color:var(--ink)">Informasi Kursi:</strong> Keluarga - Athens / Dosen - Delphi / VIP - Corinth / Publik - Thebes</div>
         <div class="mapscroll" id="mapscroll"><svg id="map" class="loading" viewBox="0 0 820 620" role="group" aria-label="Denah kursi teater"></svg></div>
         <div class="mapfooter">
-          <div class="seat-info" id="seatInfo"><strong style="color:var(--ink)">Informasi Kursi:</strong> Keluarga - Athens / Publik - Thebes / Dosen - Delphi / VIP - Corinth</div>
           <ul class="legend" id="legend"></ul>
         </div>
       </div>
     </section>
-
+ 
     <aside class="card panel" id="panel">
       <h2 id="hOrder">Pemesanan Anda</h2>
       <div id="codeActive" class="code-active" hidden><span><strong id="codeRole"></strong><span id="codeAppliedText"></span></span><button class="linklike" type="button" id="clearCode">Hapus</button></div>
@@ -89,11 +90,11 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
     <div class="contact-box" id="contactFooter"><span class="cp-label">Butuh bantuan? Narahubung (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">0858-8984-1665</a></div>
   </footer>
 </main>
-
+ 
 <div class="bar" id="bar" hidden><div class="bar-head"><div><b id="barN">0</b><span id="barT"></span></div><span class="bar-instruction" id="barInstruction">Ubah pilihan kursi di sini</span></div><div class="bar-groups" id="barGroups" aria-label="Kontrol pilihan kursi"></div><button class="btn" id="barGo" type="button">Lanjutkan</button></div>
 <div class="toast" id="toast" hidden></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-
+ 
 <script>
 const CONFIG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwUtIxNsgTdrsTT1-Bjs0_raMcfIYVzFAnY5UZN65Ap-sbFn2W1K4sskw1rs16Txu-H/exec',
@@ -102,7 +103,7 @@ const CONFIG = {
   pollJitterMs: 3000,
   pollHiddenMs: 90000
 };
-
+ 
 const DEFAULT_LAYOUT = [
   { row: 'A', total: 20, tier: 'vip_blocked', hasEntrance: false, sections: [{ key: 'full', label: 'Full row', count: 20, disabled: true, seats: Array.from({length:20}, (_,i)=>'A'+(i+1)) }] },
   ...['B','C'].map(row => ({ row, total:20, tier:'family', hasEntrance:false, sections:[
@@ -127,7 +128,7 @@ const DEFAULT_LAYOUT = [
     {key:'right',label:'Right',count:5,seats:[16,17,18,19,20].map(n=>row+n)}
   ]}))
 ];
-
+ 
 const TEXT = {
   id: {
     themeDark:'Gelap',themeLight:'Terang',themeSystem:'Sistem',themeGroup:'Tema',languageGroup:'Bahasa',phase:'Fase pemesanan',order:'Pemesanan Anda',total:'Jumlah kursi dipilih',continue:'Lanjutkan',view:'Lihat pilihan',
@@ -168,7 +169,7 @@ const TEXT = {
     contactPrivacy:'A WhatsApp number is required for committee contact. Email is optional and used for automatic confirmation.'
   }
 };
-
+ 
 const $ = selector => document.querySelector(selector);
 const HAS_GAS = !!(window.google && google.script && google.script.run);
 const API_URL = String(CONFIG.apiUrl || '').trim();
@@ -194,7 +195,7 @@ let toastTimer = null;
 let activeRequestKey = '';
 let lastReservation = null;
 let dialogMode = '';
-
+ 
 function localStorageSafeGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
 function localStorageSafeSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
 function t(key){return (TEXT[lang] && TEXT[lang][key]) || TEXT.id[key] || key}
@@ -287,7 +288,7 @@ function cleanVenueLabel(value){
   text=text.replace(/\b(?:pukul|at)\s*$/i,'').replace(/\s+([,;])/g,'$1').replace(/\s*,\s*,+/g,', ').replace(/\s*·\s*·+/g,' · ');
   return text.replace(/\s{2,}/g,' ').trim().replace(/^[,;·|–—-]+|[,;·|–—-]+$/g,'').trim();
 }
-
+ 
 function applyTheme(value){theme=['dark','light','system'].includes(value)?value:'system';document.documentElement.setAttribute('data-theme',theme);localStorageSafeSet('oedipus_theme',theme);document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));}
 function applyLanguage(value){
   const wasOpen=$('#dlg').open;const previousMode=dialogMode;
@@ -311,7 +312,7 @@ function renderEventInfo(){
     : '<span class="cp-label">Butuh bantuan? Narahubung (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">0858-8984-1665</a>');
   document.title=(lang==='id'?'Tiket ':'Tickets for ')+(ev.title||'Oedipus');
 }
-
+ 
 function renderStatic(){
   $('#segTheme button[data-theme="dark"]').textContent=t('themeDark');$('#segTheme button[data-theme="light"]').textContent=t('themeLight');$('#segTheme button[data-theme="system"]').textContent=t('themeSystem');
   document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
@@ -323,11 +324,11 @@ function renderStatic(){
   $('#zIn').setAttribute('aria-label',lang==='id'?'Perbesar denah':'Zoom in');$('#zOut').setAttribute('aria-label',lang==='id'?'Perkecil denah':'Zoom out');
   $('#demo').textContent=t('demo');
   $('#seatInfo').innerHTML=lang==='id'
-    ? '<strong>Informasi Kursi:</strong> Keluarga - Athens / Publik - Thebes / Dosen - Delphi / VIP - Corinth'
-    : '<strong>Seat Information:</strong> Family - Athens / Public - Thebes / Lecturer - Delphi / VIP - Corinth';
+    ? '<strong>Informasi Kursi:</strong> Keluarga - Athens / Dosen - Delphi / VIP - Corinth / Publik - Thebes'
+    : '<strong>Seat Information:</strong> Family - Athens / Lecturer - Delphi / VIP - Corinth / Public - Thebes';
   renderEventInfo();
 }
-
+ 
 async function callServer(fn,...args){
   if(HAS_GAS){
     return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args));
@@ -339,7 +340,7 @@ async function callServer(fn,...args){
   if(result&&result.__error) throw new Error(result.__error);
   return result;
 }
-
+ 
 function buildGeometry(source, compact=compactMap){
   const allSeats=[];const allBlocks=[];const rowMeta=[];
   const dims=compact
@@ -364,7 +365,7 @@ function buildGeometry(source, compact=compactMap){
   });
   return {seats:allSeats,blocks:allBlocks,rowMeta,height:y+24,width:dims.width,compact,dims};
 }
-
+ 
 function decor(){
   const d=geometry.dims,compact=geometry.compact,mapW=geometry.width;
   const X_LEFT=d.left,W_SIDE=d.side,X_CENTER=d.center,W_CENTER=d.centerW,X_RIGHT=d.right,W_CENTER_SPLIT=d.split;
@@ -381,7 +382,7 @@ function decor(){
   geometry.rowMeta.forEach(row=>{const cy=row.y+BH/2+4;out+=`<text class="rl" x="${compact?8:34}" y="${cy}">${row.row}</text><text class="rl" x="${mapW-(compact?8:34)}" y="${cy}">${row.row}</text>`;if(row.isFull){out+=`<rect class="rowbar" x="${X_LEFT}" y="${row.y}" width="${stageWidth}" height="${BH}" rx="6"/><text class="rowbar-tx" x="${X_LEFT+stageWidth/2}" y="${row.y+BH/2+5}">${row.row}</text>`}else{out+=`<circle class="stairdot" cx="${X_STAIR_L}" cy="${cy-4}" r="${compact?4:5.5}"/><circle class="stairdot" cx="${X_STAIR_R}" cy="${cy-4}" r="${compact?4:5.5}"/>`}});
   return out;
 }
-
+ 
 function blockMarkup(block){
   const compactMapMode=geometry.compact;
   const label=compactMapMode?compactBlockLabel(block,block.seats.length):localizedBlockName(block.row+' '+block.section);
@@ -419,11 +420,11 @@ function setBlockText(el,block,count,isMobile){
     el.innerHTML=`<tspan x="${txX}" dy="0">${esc(label)}</tspan><tspan x="${txX}" dy="12" font-size="${block.compact?'8.5':'10'}">${rem}</tspan>`;
   }
 }
-
+ 
 function drawMap(){
   const svg=$('#map');svg.setAttribute('viewBox',`0 0 ${geometry.width} ${geometry.height}`);svg.classList.toggle('mobile-map',geometry.compact);svg.innerHTML=decor()+blocks.map(blockMarkup).join('');blockElements.clear();blocks.forEach(b=>blockElements.set(b.id,svg.querySelector('#blk-'+b.id)));setZoom(zoom);
 }
-
+ 
 function isTaken(seat){return (state.taken||[]).includes(seat.id)}
 function isPhaseBlocked(seat){return (state.phaseBlocked||[]).includes(seat.id)}
 function isManualBlocked(seat){return (state.blocked||[]).includes(seat.id)||(state.blocked||[]).includes(seat.row)}
@@ -463,7 +464,7 @@ function showError(message){$('#err').textContent=message;$('#err').hidden=false
 function setZoom(value){if(geometry.compact){zoom=1;$('#map').style.width='100%';return;}zoom=Math.max(1,Math.min(2,value));$('#map').style.width=(zoom*100)+'%'}
 let resizeMapTimer=null;
 function rebuildMapForViewport(){const nextCompact=window.matchMedia?window.matchMedia('(max-width: 700px)').matches:window.innerWidth<=600;if(nextCompact===compactMap)return;compactMap=nextCompact;geometry=buildGeometry(layout,compactMap);seats=geometry.seats;blocks=geometry.blocks;seatById=new Map(seats.map(s=>[s.id,s]));blockById=new Map(blocks.map(b=>[b.id,b]));drawMap();renderAll();}
-
+ 
 function adjustBlock(blockId,delta){
   const block=blockById.get(blockId);if(!block)return;const stats=blockStats(block);
   if(delta<0){if(!stats.last)return;selected.delete(stats.last.id);renderAll();return;}
@@ -473,19 +474,19 @@ function adjustBlock(blockId,delta){
   if(limitMsg){toast(t(limitMsg));return;}
   selected.add(target.id);renderAll();
 }
-
+ 
 $('#map').addEventListener('click',event=>{const btn=event.target.closest('.qbtn');if(btn){adjustBlock(btn.dataset.blk,btn.dataset.act==='dec'?-1:1);return;}const block=event.target.closest('.secblk');if(block)adjustBlock(block.dataset.blk,1)});
 $('#map').addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;const btn=event.target.closest('.qbtn');if(btn){event.preventDefault();adjustBlock(btn.dataset.blk,btn.dataset.act==='dec'?-1:1);return;}const block=event.target.closest('.secblk');if(block){event.preventDefault();adjustBlock(block.dataset.blk,1)}});
 $('#items').addEventListener('click',event=>{const button=event.target.closest('button[data-blk]');if(button)adjustBlock(button.dataset.blk,button.dataset.act==='dec'?-1:1)});
 $('#zIn').addEventListener('click',()=>setZoom(zoom+.25));$('#zOut').addEventListener('click',()=>setZoom(zoom-.25));$('#barGroups').addEventListener('click',event=>{const button=event.target.closest('button[data-bar-blk]');if(button)adjustBlock(button.dataset.barBlk,button.dataset.act==='dec'?-1:1)});
 $('#barGo').addEventListener('click',openCheckout);
 $('#segTheme').addEventListener('click',event=>{const b=event.target.closest('button[data-theme]');if(b)applyTheme(b.dataset.theme)});$('#segLang').addEventListener('click',event=>{const b=event.target.closest('button[data-lang]');if(b)applyLanguage(b.dataset.lang)});
-
+ 
 $('#codeToggle').addEventListener('click',()=>{if(access){access=null;selected.forEach(id=>{const s=seatById.get(id);if(s&&['lecturer','vip'].includes(s.tier))selected.delete(id)});$('#codeForm').hidden=true;$('#codeInput').value='';$('#codeMsg').hidden=true;$('#codeToggle').textContent=t('codeToggle');renderAll();return;}$('#codeForm').hidden=!$('#codeForm').hidden;if(!$('#codeForm').hidden)$('#codeInput').focus()});
 $('#clearCode').addEventListener('click',()=>{$('#codeToggle').click()});
 $('#codeForm').addEventListener('submit',async event=>{event.preventDefault();const code=$('#codeInput').value.trim();if(!code)return;const button=$('#codeGo');button.disabled=true;try{const result=DEMO?demoCheckCode(code):await callServer('checkCode',code);if(result&&result.ok){access={code:result.code,role:result.role,allowedSeats:result.allowedSeats||[]};$('#codeMsg').hidden=false;$('#codeMsg').textContent=access.role==='lecturer'?t('codeLecturer'):t('codeVip');$('#codeMsg').style.color='var(--success)';$('#codeForm').hidden=true;$('#codeToggle').textContent=t('remove');renderAll();}else{$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}}catch(error){$('#codeMsg').hidden=false;$('#codeMsg').textContent=t('codeInvalid');$('#codeMsg').style.color='var(--danger)'}finally{button.disabled=false}});
 function demoCheckCode(code){const normalized=String(code).toUpperCase().replace(/[^A-Z0-9]/g,'');if(normalized==='SOVEREIGN')return{ok:true,code:normalized,role:'vip',allowedSeats:Array.from({length:10},(_,i)=>'D'+(i+6))};if(normalized==='APOLLO')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};return{ok:false}}
-
+ 
 async function loadStatus(){
   try{
     let result;
@@ -521,10 +522,10 @@ function schedulePoll(){
   pollTimer=setTimeout(async()=>{await loadStatus();schedulePoll()},base+jitter);
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(pollTimer);loadStatus().finally(schedulePoll)}else schedulePoll()});
-
+ 
 function openCheckout(){if(DEMO){toast(t('demo'));return;}if(!selected.size)return;if(!state.open){toast(closedMessageText()||t('closed'));return;}activeRequestKey=randomKey();renderCheckoutForm();}
 $('#go').addEventListener('click',openCheckout);
-
+ 
 function renderCheckoutForm(){
   dialogMode='checkout';
   const groups=groupSelection();const summary=groups.map(g=>localizedBlockName(g.block.row+' '+g.block.section)+' × '+g.seats.length).join(', ');
@@ -543,7 +544,7 @@ function renderCheckoutForm(){
 function setDialog(html){$('#dlgBody').innerHTML=`<button class="dlgx" data-close type="button" aria-label="${t('close')}">×</button>${html}`;if(!$('#dlg').open)$('#dlg').showModal();$('#dlg').scrollTop=0;}
 $('#dlgBody').addEventListener('click',event=>{if(event.target.closest('[data-close]'))$('#dlg').close()});
 $('#dlg').addEventListener('close',()=>{dialogMode='';});
-
+ 
 async function submitReservationForm(event){
   event.preventDefault();const error=$('#formErr');const button=$('#fSubmit');error.hidden=true;
   const name=$('#fName').value.trim();const email=$('#fEmail').value.trim();const whatsapp=$('#fWa').value.trim();const consent=$('#fConsent').checked;
@@ -574,7 +575,7 @@ async function submitReservationForm(event){
     lastReservation=result;selected.clear();access=null;$('#dlg').close();await loadStatus();renderReservation(result);
   }catch(error){button.disabled=false;button.textContent=t('submit');fail(t('network'));}
 }
-
+ 
 function renderReservation(reservation){
   dialogMode='reservation';
   const reservationState=String(reservation.reservationStatus).toUpperCase();const isPending=reservationState==='PENDING';const isCancelled=reservationState==='CANCELLED';const statusLabel=isCancelled?t('cancelled'):(isPending?t('pending'):t('confirmed'));const blocks=(reservation.blocks||[]).map(localizedBlockName).join(', ');const ev=reservation.event||state.event||{};
@@ -597,10 +598,11 @@ function renderReservation(reservation){
     <p class="hint">${notifyMessage}</p>
     <div class="row"><button class="btn" data-close>${t('close')}</button></div>`);
 }
-
+ 
 window.addEventListener('resize',()=>{clearTimeout(resizeMapTimer);resizeMapTimer=setTimeout(rebuildMapForViewport,140)},{passive:true});
 function init(){applyTheme(theme);renderStatic();renderEventInfo();drawMap();renderLegend();renderAll();if(DEMO)$('#demo').hidden=false;const initialDelay=DEMO?0:Math.floor(Math.random()*CONFIG.pollJitterMs);setTimeout(()=>loadStatus().finally(schedulePoll),initialDelay);}
 init();
 </script>
 </body>
 </html>
+ 
