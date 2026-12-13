@@ -495,7 +495,7 @@ function renderLegend(){
   const tiers=[['family','legendFamily'],['public','legendPublic']];
   let html=tiers.map(([cls,key])=>`<li><i class="chip ${cls}"></i><span><b>${t(key)}</b></span></li>`).join('');
   html+=`<li><i class="chip lecturer"></i><span><b>Delphi (${lang==='en'?'Lecturer':'Dosen'} · E)</b></span></li><li><i class="chip vip"></i><span><b>Corinth (VIP · D)</b></span></li>`;
-  html+=`<li><i class="chip sel"></i><span>${t('selected')}</span></li><li><i class="chip sold"></i><span>${t('taken')}</span></li><li><i class="chip blocked"></i><span>${t('blocked')}</span></li><li><i class="chip invite"></i><span>${t('needsCode')}</span></li><li class="legend-note"><i class="chip blocked"></i><span>${t('blindSpotNote')}</span></li>`;
+  html+=`<li><i class="chip sel"></i><span>${t('selected')}</span></li><li><i class="chip sold"></i><span>${t('taken')}</span></li><li><i class="chip blocked"></i><span>${t('blocked')}</span></li><li class="legend-note"><i class="chip blocked"></i><span>${t('blindSpotNote')}</span></li>`;
   $('#legend').innerHTML=html;
 }
 function renderPanel(){
