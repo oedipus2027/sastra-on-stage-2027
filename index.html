@@ -553,7 +553,7 @@ $('#dlg').addEventListener('close',()=>{dialogMode='';});
  
 async function submitReservationForm(event){
   event.preventDefault();const error=$('#formErr');const button=$('#fSubmit');error.hidden=true;
-  const name=$('#fName').value.trim();const email=$('#fEmail').value.trim();const whatsapp=$('#fWa').value.trim();const consent=$('#fConsent').checked;
+  const name=$('#fName').value.trim().split(/\s+/).map(k=>k.charAt(0).toUpperCase()+k.slice(1)).join(' ');const email=$('#fEmail').value.trim();const whatsapp=$('#fWa').value.trim();const consent=$('#fConsent').checked;
   const fail=message=>{error.textContent=message;error.hidden=false};
   if(name.length<2)return fail(t('nameRequired'));
   if(whatsapp.replace(/\D/g,'').length<9)return fail(t('waInvalid'));
@@ -611,5 +611,6 @@ init();
 </script>
 </body>
 </html>
+ 
  
  
