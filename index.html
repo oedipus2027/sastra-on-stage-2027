@@ -20,18 +20,18 @@ header{position:relative;overflow:hidden;padding:34px 0 25px;border-bottom:1px s
 footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 18px}
 .contact-box{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 15px;border:1.5px solid var(--brass);border-radius:12px;background:var(--panel);color:var(--ink);font-size:15px;line-height:1.4;box-shadow:var(--shadow)}
 .contact-box .cp-label{color:var(--muted);font-weight:500}
-.contact-box a{color:var(--brass);font-weight:700;font-size:16.5px;text-decoration:underline;text-underline-offset:3px;letter-spacing:.01em}
+.contact-box a{white-space:nowrap;color:var(--brass);font-weight:700;font-size:16.5px;text-decoration:underline;text-underline-offset:3px;letter-spacing:.01em}
 .contact-box a:hover{filter:brightness(1.12)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:20;box-shadow:0 -8px 28px rgba(0,0,0,.18)}.bar-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar-head b{font-size:15px}.bar span{display:block;color:var(--muted);font-size:12px}.bar-instruction{white-space:nowrap}.bar-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:24vh;overflow-y:auto;overscroll-behavior:contain}.bar-item{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;border:1px solid var(--line);border-radius:9px;padding:5px 7px}.bar-item .bar-name{font-size:12px;font-weight:600;min-width:0;overflow-wrap:anywhere}.bar-item .qtyctl{gap:5px;flex:none}.bar-item .qtyctl button{width:36px;height:36px;font-size:18px}.bar-item .qtyctl span{min-width:18px;font-size:13px;color:var(--ink)}.bar .btn{width:100%;padding:11px 18px;min-height:44px}.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;max-width:min(92vw,440px);z-index:1000;box-shadow:var(--shadow)}[hidden]{display:none!important}dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:16px;padding:0;width:min(560px,94vw);max-height:92vh;overflow:auto;box-shadow:var(--shadow)}dialog::backdrop{background:rgba(8,6,5,.72)}.dlg{padding:24px 22px 22px;position:relative}.dlg h2{font:600 28px "Cormorant Garamond",Georgia,serif;margin:0 0 6px;padding-right:28px}.dlgx{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:26px;line-height:1}.sum{color:var(--muted);margin:0 0 16px}.field{margin:0 0 14px}.field label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px}.checkrow{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--muted);margin:12px 0}.checkrow input{margin-top:3px;accent-color:var(--brass)}.row{display:flex;gap:10px;margin-top:14px}.row .btn{flex:1}.formerr{color:var(--danger);font-size:13.5px;margin:0 0 12px}.ticket{border:1px dashed var(--brass);border-radius:12px;padding:16px;margin:14px 0;text-align:center}.ticket .k{letter-spacing:.2em;text-transform:uppercase;font-size:11.5px;color:var(--brass)}.ticket .t{font:600 30px "Cormorant Garamond",Georgia,serif;margin:2px 0}.ticket .m{color:var(--muted);font-size:13.5px}.oid{font:600 24px "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;color:var(--brass);margin:8px 0}.code-active{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--brass);border-radius:10px;padding:9px 11px;margin:0 0 13px;font-size:13px}.code-active strong{color:var(--brass)}
 @media(min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start;padding-bottom:48px}.bar{display:none!important}}
-@media(max-width:700px){.wrap{width:min(100% - 26px,1240px)}header{padding:20px 0 16px}.headrow{display:block}.tools{justify-content:flex-start;margin-bottom:13px;gap:6px}.layout{gap:13px;padding:13px 0 24px}.panel{position:static;padding:15px}.meta{font-size:12.5px;gap:3px 12px}.meta span{min-width:0;overflow-wrap:anywhere}.kicker{font-size:10px}h1{font-size:clamp(38px,12vw,52px);margin:5px 0 8px}.card{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.16)}.toolbar{padding:9px 11px;gap:8px}.toolbar .left{font-size:12px;gap:7px}.pill{font-size:11px;padding:3px 9px}.zoom{display:none}.mapscroll{overflow:hidden;padding:7px 4px 5px;touch-action:pan-y}.mapscroll svg#map{width:100%;min-width:0;height:auto;display:block}.mapfooter{padding:11px 12px 13px;gap:9px}.seat-info{font-size:12.5px;padding:7px 10px}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;font-size:11.5px}.legend li{gap:7px;min-width:0}.legend .chip{width:14px;height:14px}.panel h2{font-size:23px}.btn{min-height:44px}.btn.sm{min-height:40px}.qtyctl button{width:36px;height:36px}.code input,.field input{font-size:16px;min-height:44px}.seg button{min-height:36px;padding:7px 10px}footer{padding:0 0 92px}.contact-box{width:100%;justify-content:center;text-align:center;padding:11px 14px;font-size:14.5px}.contact-box a{font-size:16px}.bar{padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:7px}.bar-head{align-items:flex-start}.bar-head span{font-size:11px;max-width:58%;overflow-wrap:anywhere}.bar-instruction{max-width:none!important;white-space:normal!important;text-align:right}.bar-groups{grid-template-columns:repeat(2,minmax(0,1fr));max-height:22vh}.bar-item{padding:4px 5px}.bar-item .bar-name{font-size:11px}.bar-item .qtyctl button{width:38px;height:38px}.bar .btn{min-height:46px;padding:10px 13px;font-size:14px}.toast{bottom:calc(72px + env(safe-area-inset-bottom));font-size:13px}}
+@media(max-width:700px){.wrap{width:min(100% - 26px,1240px)}header{padding:20px 0 16px}.headrow{display:block}.tools{justify-content:flex-start;margin-bottom:13px;gap:6px}.layout{gap:13px;padding:13px 0 24px}.panel{position:static;padding:15px}.meta{font-size:12.5px;gap:3px 12px}.meta span{min-width:0;overflow-wrap:anywhere}.kicker{font-size:10px}h1{font-size:clamp(38px,12vw,52px);margin:5px 0 8px}.card{border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.16)}.toolbar{padding:9px 11px;gap:8px}.toolbar .left{font-size:12px;gap:7px}.pill{font-size:11px;padding:3px 9px}.zoom{display:none}.mapscroll{overflow:hidden;padding:7px 4px 5px;touch-action:pan-y}.mapscroll svg#map{width:100%;min-width:0;height:auto;display:block}.mapfooter{padding:11px 12px 13px;gap:9px}.seat-info{font-size:12.5px;padding:7px 10px}.legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;font-size:11.5px}.legend li{gap:7px;min-width:0}.legend .chip{width:14px;height:14px}.panel h2{font-size:23px}.btn{min-height:44px}.btn.sm{min-height:40px}.qtyctl button{width:36px;height:36px}.code input,.field input{font-size:16px;min-height:44px}.seg button{min-height:36px;padding:7px 10px}footer{padding:0 0 92px}.contact-box{width:100%;justify-content:center;text-align:center;padding:11px 14px;font-size:14.5px}.contact-box a{white-space:nowrap;font-size:16px}.bar{padding:9px 12px calc(9px + env(safe-area-inset-bottom));gap:7px}.bar-head{align-items:flex-start}.bar-head span{font-size:11px;max-width:58%;overflow-wrap:anywhere}.bar-instruction{max-width:none!important;white-space:normal!important;text-align:right}.bar-groups{grid-template-columns:repeat(2,minmax(0,1fr));max-height:22vh}.bar-item{padding:4px 5px}.bar-item .bar-name{font-size:11px}.bar-item .qtyctl button{width:38px;height:38px}.bar .btn{min-height:46px;padding:10px 13px;font-size:14px}.toast{bottom:calc(72px + env(safe-area-inset-bottom));font-size:13px}}
 @media(max-width:380px){.bar-groups{grid-template-columns:1fr;max-height:20vh}.wrap{width:calc(100% - 18px)}.legend{font-size:10.5px;gap:7px 8px}.legend .chip{width:12px;height:12px}.toolbar .left{font-size:11px}.meta{font-size:11.5px}.bar span{max-width:58%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 .seat-info-top{margin:10px 12px 0}
 .secblk.t-lecturer.invite rect.blk-bg,.secblk.t-lecturer:not(.sold):not(.blocked) rect.blk-bg{fill:#e0b43c;stroke:#8a6a0f}.secblk.t-lecturer.invite text.blk-tx,.secblk.t-lecturer:not(.sold):not(.blocked) text.blk-tx{fill:#17120e}
 .secblk.t-vip.invite rect.blk-bg,.secblk.t-vip:not(.sold):not(.blocked) rect.blk-bg{fill:#b8434f;stroke:#7c232d}.secblk.t-vip.invite text.blk-tx,.secblk.t-vip:not(.sold):not(.blocked) text.blk-tx{fill:#fff}
 .secblk.t-lecturer.sel rect.blk-bg,.secblk.t-vip.sel rect.blk-bg{stroke:var(--ink);stroke-width:2.8}
-.mapslink{display:block;text-align:center;margin:10px 0 0;color:var(--brass);font-weight:600}
+.mapslink{color:var(--brass);font-weight:600}
 </style>
 </head>
 <body>
@@ -51,7 +51,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
     </div>
   </div>
 </header>
-
+ 
 <main class="wrap">
   <div class="layout">
     <section>
@@ -70,7 +70,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
         </div>
       </div>
     </section>
-
+ 
     <aside class="card panel" id="panel">
       <h2 id="hOrder">Pemesanan Anda</h2>
       <div id="codeActive" class="code-active" hidden><span><strong id="codeRole"></strong><span id="codeAppliedText"></span></span><button class="linklike" type="button" id="clearCode">Hapus</button></div>
@@ -90,16 +90,18 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
     </aside>
   </div>
   <footer>
-    <span id="org">Lab Teater · Sastra Inggris, Universitas Gunadarma</span>
-    <div class="contact-box" id="contactFooter"><span class="cp-label">Butuh bantuan? Narahubung (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">0858-8984-1665</a></div>
+    <div style="display:grid;gap:8px;justify-items:start">
+      <span id="org">Laboratorium Teater Sastra Inggris, Universitas Gunadarma</span>
+      <a class="mapslink" href="https://maps.app.goo.gl/PNLoKwxtFrcGhBDY7" target="_blank" rel="noopener noreferrer">📍 J166, Gunadarma J1 Kalimalang · Google Maps</a>
+    </div>
+    <div class="contact-box" id="contactFooter"><span class="cp-label">Butuh bantuan? Narahubung (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">Azizah · 0858-8984-1665</a></div>
   </footer>
-  <a class="mapslink" href="https://maps.app.goo.gl/PNLoKwxtFrcGhBDY7" target="_blank" rel="noopener noreferrer">📍 J166, Gunadarma J1 Kalimalang · Google Maps</a>
 </main>
-
+ 
 <div class="bar" id="bar" hidden><div class="bar-head"><div><b id="barN">0</b><span id="barT"></span></div><span class="bar-instruction" id="barInstruction">Ubah pilihan kursi di sini</span></div><div class="bar-groups" id="barGroups" aria-label="Kontrol pilihan kursi"></div><button class="btn" id="barGo" type="button">Lanjutkan</button></div>
 <div class="toast" id="toast" hidden></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
-
+ 
 <script>
 const CONFIG = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwUtIxNsgTdrsTT1-Bjs0_raMcfIYVzFAnY5UZN65Ap-sbFn2W1K4sskw1rs16Txu-H/exec',
@@ -108,7 +110,7 @@ const CONFIG = {
   pollJitterMs: 3000,
   pollHiddenMs: 90000
 };
-
+ 
 const DEFAULT_LAYOUT = [
   { row: 'A', total: 20, tier: 'vip_blocked', hasEntrance: false, sections: [{ key: 'full', label: 'Full row', count: 20, disabled: true, seats: Array.from({length:20}, (_,i)=>'A'+(i+1)) }] },
   ...['B','C'].map(row => ({ row, total:20, tier:'family', hasEntrance:false, sections:[
@@ -133,7 +135,7 @@ const DEFAULT_LAYOUT = [
     {key:'right',label:'Right',count:5,seats:[16,17,18,19,20].map(n=>row+n)}
   ]}))
 ];
-
+ 
 const TEXT = {
   id: {
     themeDark:'Gelap',themeLight:'Terang',themeSystem:'Sistem',themeGroup:'Tema',languageGroup:'Bahasa',phase:'Fase pemesanan',order:'Pemesanan Anda',total:'Jumlah kursi dipilih',continue:'Lanjutkan',view:'Lihat pilihan',
@@ -174,7 +176,7 @@ const TEXT = {
     contactPrivacy:'A WhatsApp number is required for committee contact. Email is optional and used for automatic confirmation.'
   }
 };
-
+ 
 const $ = selector => document.querySelector(selector);
 const HAS_GAS = !!(window.google && google.script && google.script.run);
 const API_URL = String(CONFIG.apiUrl || '').trim();
@@ -200,7 +202,7 @@ let toastTimer = null;
 let activeRequestKey = '';
 let lastReservation = null;
 let dialogMode = '';
-
+ 
 function localStorageSafeGet(key){try{return localStorage.getItem(key)}catch(e){return null}}
 function localStorageSafeSet(key,value){try{localStorage.setItem(key,value)}catch(e){}}
 function t(key){return (TEXT[lang] && TEXT[lang][key]) || TEXT.id[key] || key}
@@ -294,7 +296,7 @@ function cleanVenueLabel(value){
   text=text.replace(/\b(?:pukul|at)\s*$/i,'').replace(/\s+([,;])/g,'$1').replace(/\s*,\s*,+/g,', ').replace(/\s*·\s*·+/g,' · ');
   return text.replace(/\s{2,}/g,' ').trim().replace(/^[,;·|–—-]+|[,;·|–—-]+$/g,'').trim();
 }
-
+ 
 function applyTheme(value){theme=['dark','light','system'].includes(value)?value:'system';document.documentElement.setAttribute('data-theme',theme);localStorageSafeSet('oedipus_theme',theme);document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));}
 function applyLanguage(value){
   const wasOpen=$('#dlg').open;const previousMode=dialogMode;
@@ -312,13 +314,13 @@ function renderEventInfo(){
   const time=lang==='en'?(ev.timeEn||ev.time):(ev.time||'');
   $('#date').textContent=[date,time].filter(Boolean).join(' · ');
   $('#venue').textContent=cleanVenueLabel(lang==='en'?(ev.venueEn||'J166 Theatre Room, Gunadarma University J1 Campus, Kalimalang, Bekasi'):(ev.venue||''));
-  $('#org').textContent=lang==='en'?(ev.organizerEn||'Theatre Laboratory · English Literature, Gunadarma University'):(ev.organizer||'');
+  $('#org').textContent=lang==='en'?'English Literature Theatre Laboratory, Gunadarma University':'Laboratorium Teater Sastra Inggris, Universitas Gunadarma';
   $('#contactFooter').innerHTML=(lang==='en'
-    ? '<span class="cp-label">Need help? Contact Person (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">0858-8984-1665</a>'
-    : '<span class="cp-label">Butuh bantuan? Narahubung (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">0858-8984-1665</a>');
+    ? '<span class="cp-label">Need help? Contact Person (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">Azizah · 0858-8984-1665</a>'
+    : '<span class="cp-label">Butuh bantuan? Narahubung (WhatsApp):</span> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer">Azizah · 0858-8984-1665</a>');
   document.title=(lang==='id'?'Tiket ':'Tickets for ')+(ev.title||'Oedipus');
 }
-
+ 
 function renderStatic(){
   $('#segTheme button[data-theme="dark"]').textContent=t('themeDark');$('#segTheme button[data-theme="light"]').textContent=t('themeLight');$('#segTheme button[data-theme="system"]').textContent=t('themeSystem');
   document.querySelectorAll('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.theme===theme)));
@@ -334,7 +336,7 @@ function renderStatic(){
     : '<strong>Seat Information:</strong> Family - Athens / Lecturer - Delphi / VIP - Corinth / Public - Thebes';
   renderEventInfo();
 }
-
+ 
 async function callServer(fn,...args){
   if(HAS_GAS){
     return new Promise((resolve,reject)=>google.script.run.withSuccessHandler(resolve).withFailureHandler(reject)[fn](...args));
@@ -346,7 +348,7 @@ async function callServer(fn,...args){
   if(result&&result.__error) throw new Error(result.__error);
   return result;
 }
-
+ 
 function buildGeometry(source, compact=compactMap){
   const allSeats=[];const allBlocks=[];const rowMeta=[];
   const dims=compact
@@ -371,7 +373,7 @@ function buildGeometry(source, compact=compactMap){
   });
   return {seats:allSeats,blocks:allBlocks,rowMeta,height:y+24,width:dims.width,compact,dims};
 }
-
+ 
 function decor(){
   const d=geometry.dims,compact=geometry.compact,mapW=geometry.width;
   const X_LEFT=d.left,W_SIDE=d.side,X_CENTER=d.center,W_CENTER=d.centerW,X_RIGHT=d.right,W_CENTER_SPLIT=d.split;
@@ -388,7 +390,7 @@ function decor(){
   geometry.rowMeta.forEach(row=>{const cy=row.y+BH/2+4;out+=`<text class="rl" x="${compact?8:34}" y="${cy}">${row.row}</text><text class="rl" x="${mapW-(compact?8:34)}" y="${cy}">${row.row}</text>`;if(row.isFull){out+=`<rect class="rowbar" x="${X_LEFT}" y="${row.y}" width="${stageWidth}" height="${BH}" rx="6"/><text class="rowbar-tx" x="${X_LEFT+stageWidth/2}" y="${row.y+BH/2+5}">${row.row}</text>`}else{out+=`<circle class="stairdot" cx="${X_STAIR_L}" cy="${cy-4}" r="${compact?4:5.5}"/><circle class="stairdot" cx="${X_STAIR_R}" cy="${cy-4}" r="${compact?4:5.5}"/>`}});
   return out;
 }
-
+ 
 function blockMarkup(block){
   const compactMapMode=geometry.compact;
   const label=compactMapMode?compactBlockLabel(block,block.seats.length):localizedBlockName(block.row+' '+block.section);
@@ -426,11 +428,11 @@ function setBlockText(el,block,count,isMobile){
     el.innerHTML=`<tspan x="${txX}" dy="0">${esc(label)}</tspan><tspan x="${txX}" dy="12" font-size="${block.compact?'8.5':'10'}">${rem}</tspan>`;
   }
 }
-
+ 
 function drawMap(){
   const svg=$('#map');svg.setAttribute('viewBox',`0 0 ${geometry.width} ${geometry.height}`);svg.classList.toggle('mobile-map',geometry.compact);svg.innerHTML=decor()+blocks.map(blockMarkup).join('');blockElements.clear();blocks.forEach(b=>blockElements.set(b.id,svg.querySelector('#blk-'+b.id)));setZoom(zoom);
 }
-
+ 
 function isTaken(seat){return (state.taken||[]).includes(seat.id)}
 function isPhaseBlocked(seat){return (state.phaseBlocked||[]).includes(seat.id)}
 function isManualBlocked(seat){return (state.blocked||[]).includes(seat.id)||(state.blocked||[]).includes(seat.row)}
@@ -474,7 +476,7 @@ function renderBlock(block){
 }
 function refreshBlocks(){blocks.forEach(renderBlock)}
 function selectedSeats(){return [...selected].map(id=>seatById.get(id)).filter(Boolean).sort((a,b)=>a.row.localeCompare(b.row)||a.number-b.number)}
-
+ 
 function selectionLimitMessage(tier){
   const chosen=selectedSeats();
   if((state.phase==='publik'||state.phase==='public_beta_test')&&(tier==='family'||tier==='public')){
@@ -535,14 +537,14 @@ function rebuildMapForViewport(){
   seatById=new Map(seats.map(s=>[s.id,s]));blockById=new Map(blocks.map(b=>[b.id,b]));
   drawMap();renderAll();
 }
-
+ 
 /* Access-code message is chosen from the block's own tier, so E Center and D Center cannot be swapped. */
 function accessCodeMessageFor(block){
   if(block.tier==='lecturer')return t('chooseCodeLecturer');
   if(block.tier==='vip')return t('chooseCodeVip');
   return t('full');
 }
-
+ 
 function adjustBlock(blockId,delta){
   const block=blockById.get(blockId);if(!block)return;
   const stats=blockStats(block);
@@ -559,7 +561,7 @@ function adjustBlock(blockId,delta){
   if(limitMsg){toast(t(limitMsg));return;}
   selected.add(target.id);renderAll();
 }
-
+ 
 $('#map').addEventListener('click',event=>{const btn=event.target.closest('.qbtn');if(btn){adjustBlock(btn.dataset.blk,btn.dataset.act==='dec'?-1:1);return;}const block=event.target.closest('.secblk');if(block)adjustBlock(block.dataset.blk,1)});
 $('#map').addEventListener('keydown',event=>{if(event.key!=='Enter'&&event.key!==' ')return;const btn=event.target.closest('.qbtn');if(btn){event.preventDefault();adjustBlock(btn.dataset.blk,btn.dataset.act==='dec'?-1:1);return;}const block=event.target.closest('.secblk');if(block){event.preventDefault();adjustBlock(block.dataset.blk,1)}});
 $('#items').addEventListener('click',event=>{const button=event.target.closest('button[data-blk]');if(button)adjustBlock(button.dataset.blk,button.dataset.act==='dec'?-1:1)});
@@ -568,7 +570,7 @@ $('#barGroups').addEventListener('click',event=>{const button=event.target.close
 $('#barGo').addEventListener('click',openCheckout);
 $('#segTheme').addEventListener('click',event=>{const b=event.target.closest('button[data-theme]');if(b)applyTheme(b.dataset.theme)});
 $('#segLang').addEventListener('click',event=>{const b=event.target.closest('button[data-lang]');if(b)applyLanguage(b.dataset.lang)});
-
+ 
 $('#codeToggle').addEventListener('click',()=>{
   if(access){
     access=null;
@@ -603,7 +605,7 @@ function demoCheckCode(code){
   if(normalized==='APOLLO')return{ok:true,code:normalized,role:'lecturer',allowedSeats:Array.from({length:10},(_,i)=>'E'+(i+6))};
   return{ok:false};
 }
-
+ 
 async function loadStatus(){
   try{
     let result;
@@ -650,7 +652,7 @@ function schedulePoll(){
   pollTimer=setTimeout(async()=>{await loadStatus();schedulePoll()},base+jitter);
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){clearTimeout(pollTimer);loadStatus().finally(schedulePoll)}else schedulePoll()});
-
+ 
 function openCheckout(){
   if(DEMO){toast(t('demo'));return;}
   if(!selected.size)return;
@@ -658,7 +660,7 @@ function openCheckout(){
   activeRequestKey=randomKey();renderCheckoutForm();
 }
 $('#go').addEventListener('click',openCheckout);
-
+ 
 function renderCheckoutForm(){
   dialogMode='checkout';
   const groups=groupSelection();
@@ -682,7 +684,7 @@ function setDialog(html){
 }
 $('#dlgBody').addEventListener('click',event=>{if(event.target.closest('[data-close]'))$('#dlg').close()});
 $('#dlg').addEventListener('close',()=>{dialogMode='';});
-
+ 
 async function submitReservationForm(event){
   event.preventDefault();
   const error=$('#formErr');const button=$('#fSubmit');error.hidden=true;
@@ -728,7 +730,7 @@ async function submitReservationForm(event){
     $('#dlg').close();await loadStatus();renderReservation(result);
   }catch(error){button.disabled=false;button.textContent=t('submit');fail(t('network'));}
 }
-
+ 
 function renderReservation(reservation){
   dialogMode='reservation';
   const reservationState=String(reservation.reservationStatus).toUpperCase();
@@ -750,18 +752,17 @@ function renderReservation(reservation){
   const notifyMessage=notifyStatus==='SENT'?t('notifySent'):(notifyStatus==='MANUAL'?t('notifyManual'):(notifyStatus==='DEMO'?t('notifyDemo'):(notifyStatus==='PROCESSING'?t('notifyProcessing'):(notifyStatus==='WAITING_QUOTA'?t('notifyQuota'):t('notifyFailed')))));
   setDialog(`<h2>${t('success')}</h2><p class="sum">${t('reservationId')}: ${esc(reservation.reservationId||'')}</p>
     <div class="ticket"><div class="k">${esc(ev.series||'Sastra on Stage 2027')}</div><div class="t">${esc(ev.title||'Oedipus')}</div>
-      <div class="statusline" style="justify-content:center"><span class="tag ${isCancelled?'pending':(isPending?'pending':'confirmed')}">${statusLabel}</span><span class="tag">${t('checkin')}: ${checkinLabel}</span></div>
       <div class="oid">${esc(reservation.reservationId||'')}</div><div class="m">${esc(reservation.name||'')}</div>
       <p style="margin:14px 0 5px;color:var(--muted);font-size:13px">${t('seatArea')}</p><strong style="font-size:19px">${esc(blocks||'-')}</strong>
       <p style="margin:12px 0 4px;color:var(--muted);font-size:13px">${t('quantity')}</p><strong style="font-size:17px">${Number(reservation.seatCount)||0} ${t('seatsUnit')}</strong>
     </div>
     <h3 style="font:600 21px 'Cormorant Garamond',Georgia,serif;margin:16px 0 8px">${t('eventDetails')}</h3>
-    <div class="sm"><strong>${t('venue')}:</strong> ${esc(displayVenue)}<br><strong>${t('date')}:</strong> ${esc(displayDate)}<br><strong>${t('time')}:</strong> ${esc(displayTime)}<br><strong>${t('arrival')}:</strong> ${esc(arrival)}<br><strong>${t('dress')}:</strong> ${esc(displayDress)}<br><strong>${lang==='en'?'Contact Person (WhatsApp)':'Narahubung (WhatsApp)'}:</strong> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer" style="color:var(--brass);font-weight:600;text-decoration:underline">0858-8984-1665</a></div>
+    <div class="sm"><strong>${t('venue')}:</strong> ${esc(displayVenue)}<br><strong>${t('date')}:</strong> ${esc(displayDate)}<br><strong>${t('time')}:</strong> ${esc(displayTime)}<br><strong>${t('arrival')}:</strong> ${esc(arrival)}<br><strong>${t('dress')}:</strong> ${esc(displayDress)}<br><strong>${lang==='en'?'Contact Person (WhatsApp)':'Narahubung (WhatsApp)'}:</strong> <a href="https://wa.me/6285889841665" target="_blank" rel="noopener noreferrer" style="color:var(--brass);font-weight:600;text-decoration:underline;white-space:nowrap">Azizah · 0858-8984-1665</a></div>
     ${isPending?`<p class="hint">${t('reservationPendingNotice')}</p>`:''}
     <p class="hint">${notifyMessage}</p>
     <div class="row"><button class="btn" data-close>${t('close')}</button></div>`);
 }
-
+ 
 window.addEventListener('resize',()=>{clearTimeout(resizeMapTimer);resizeMapTimer=setTimeout(rebuildMapForViewport,140)},{passive:true});
 function init(){
   applyTheme(theme);renderStatic();renderEventInfo();drawMap();renderLegend();renderAll();
@@ -773,3 +774,4 @@ init();
 </script>
 </body>
 </html>
+ 
