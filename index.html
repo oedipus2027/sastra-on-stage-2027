@@ -31,7 +31,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
 .secblk.t-lecturer.invite rect.blk-bg,.secblk.t-lecturer:not(.sold):not(.blocked) rect.blk-bg{fill:#e0b43c;stroke:#8a6a0f}.secblk.t-lecturer.invite text.blk-tx,.secblk.t-lecturer:not(.sold):not(.blocked) text.blk-tx{fill:#17120e}
 .secblk.t-vip.invite rect.blk-bg,.secblk.t-vip:not(.sold):not(.blocked) rect.blk-bg{fill:#b8434f;stroke:#7c232d}.secblk.t-vip.invite text.blk-tx,.secblk.t-vip:not(.sold):not(.blocked) text.blk-tx{fill:#fff}
 .secblk.t-lecturer.sel rect.blk-bg,.secblk.t-vip.sel rect.blk-bg{stroke:var(--ink);stroke-width:2.8}
-.mapslink{color:var(--brass);font-weight:600}
+.acwarn{margin:8px 0 0;padding:8px 11px;border:1px solid var(--brass);border-radius:10px;background:var(--field);color:var(--ink);font-size:13.5px;line-height:1.45}.acwarn[hidden]{display:none}.bar .acwarn{margin:0;font-size:12.5px;padding:6px 10px}.bar-head>div{min-width:0;flex:1}.bar #barT{max-width:none;overflow-wrap:break-word;word-break:normal}.bar-instruction{white-space:normal!important;text-align:right;max-width:42%;flex:none}.mapslink{color:var(--brass);font-weight:600}
 </style>
 </head>
 <body>
@@ -63,7 +63,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
           <div class="left"><span id="lblPhase">Fase pemesanan</span><span class="pill" id="phasePill">Loading</span></div>
           <div class="zoom"><button id="zOut" type="button" aria-label="Zoom out">−</button><button id="zIn" type="button" aria-label="Zoom in">+</button></div>
         </div>
-        <div class="seat-info seat-info-top" id="seatInfo"><strong style="color:var(--ink)">Informasi Kursi:</strong> Keluarga - Athens / Dosen - Delphi / VIP - Corinth / Publik - Thebes</div>
+        <div class="seat-info seat-info-top" id="seatInfo"><strong style="color:var(--ink)">Informasi Kursi:</strong> Publik - Athens &amp; Thebes / Dosen - Delphi / VIP - Corinth</div>
         <div class="mapscroll" id="mapscroll"><svg id="map" class="loading" viewBox="0 0 820 620" role="group" aria-label="Denah kursi teater"></svg></div>
         <div class="mapfooter">
           <ul class="legend" id="legend"></ul>
@@ -76,6 +76,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
       <div id="codeActive" class="code-active" hidden><span><strong id="codeRole"></strong><span id="codeAppliedText"></span></span><button class="linklike" type="button" id="clearCode">Hapus</button></div>
       <p class="empty" id="empty">Pilih blok kursi pada denah. Sistem akan mengalokasikan kursi secara otomatis.</p>
       <ul class="items" id="items"></ul>
+      <p class="acwarn" id="panelWarn" hidden></p>
       <div class="total"><span id="lblTotal">Selected seats</span><b id="total">0</b></div>
       <div class="code" id="codeBox">
         <button class="linklike" type="button" id="codeToggle">Punya kode akses?</button>
@@ -98,7 +99,7 @@ footer{padding:0 0 42px;color:var(--muted);font-size:14px;display:flex;flex-wrap
   </footer>
 </main>
  
-<div class="bar" id="bar" hidden><div class="bar-head"><div><b id="barN">0</b><span id="barT"></span></div><span class="bar-instruction" id="barInstruction">Ubah pilihan kursi di sini</span></div><div class="bar-groups" id="barGroups" aria-label="Kontrol pilihan kursi"></div><button class="btn" id="barGo" type="button">Lanjutkan</button></div>
+<div class="bar" id="bar" hidden><div class="bar-head"><div><b id="barN">0</b><span id="barT"></span></div><span class="bar-instruction" id="barInstruction">Ubah pilihan kursi di sini</span></div><div class="bar-groups" id="barGroups" aria-label="Kontrol pilihan kursi"></div><p class="acwarn" id="barWarn" hidden></p><button class="btn" id="barGo" type="button">Lanjutkan</button></div>
 <div class="toast" id="toast" hidden></div>
 <dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
  
@@ -332,8 +333,8 @@ function renderStatic(){
   $('#zIn').setAttribute('aria-label',lang==='id'?'Perbesar denah':'Zoom in');$('#zOut').setAttribute('aria-label',lang==='id'?'Perkecil denah':'Zoom out');
   $('#demo').textContent=t('demo');
   $('#seatInfo').innerHTML=lang==='id'
-    ? '<strong>Informasi Kursi:</strong> Keluarga - Athens / Dosen - Delphi / VIP - Corinth / Publik - Thebes'
-    : '<strong>Seat Information:</strong> Family - Athens / Lecturer - Delphi / VIP - Corinth / Public - Thebes';
+    ? '<strong>Informasi Kursi:</strong> Publik - Athens &amp; Thebes / Dosen - Delphi / VIP - Corinth'
+    : '<strong>Seat Information:</strong> Public - Athens &amp; Thebes / Lecturer - Delphi / VIP - Corinth';
   renderEventInfo();
 }
  
@@ -500,6 +501,8 @@ function renderLegend(){
   html+=`<li><i class="chip sel"></i><span>${t('selected')}</span></li><li><i class="chip sold"></i><span>${t('taken')}</span></li><li><i class="chip blocked"></i><span>${t('blocked')}</span></li><li class="legend-note"><i class="chip blocked"></i><span>${t('blindSpotNote')}</span></li>`;
   $('#legend').innerHTML=html;
 }
+function acBlocked(block){return (block.row==='H'||block.row==='I')&&(block.sectionKey==='center_left'||block.sectionKey==='center_right')||(block.row==='J'&&block.sectionKey==='center')}
+function acWarnText(groups){return groups.some(g=>acBlocked(g.block))?(lang==='id'?'Pandangan ke panggung pada area ini akan sedikit terhalang oleh unit AC.':'The view of the stage in this area will be slightly obstructed by the AC unit.'):''}
 function renderPanel(){
   const groups=groupSelection();
   $('#empty').hidden=groups.length>0;
@@ -516,6 +519,7 @@ function renderPanel(){
   $('#barT').textContent=groups.map(g=>localizedBlockName(g.block.row+' '+g.block.section)+' ('+g.seats.length+')').join(', ');
   $('#barInstruction').textContent=lang==='id'?'Ubah jumlah kursi langsung di sini':'Adjust seats here';
   $('#barGo').textContent=t('continue');
+  {const w=acWarnText(groups);['#panelWarn','#barWarn'].forEach(id=>{$(id).textContent=w;$(id).hidden=!w})}
   $('#barGroups').innerHTML=groups.map(g=>{
     const name=localizedBlockName(g.block.row+' '+g.block.section);
     const canInc=!!blockStats(g.block).next&&!selectionLimitMessage(g.block.tier);
@@ -665,7 +669,7 @@ function renderCheckoutForm(){
   dialogMode='checkout';
   const groups=groupSelection();
   const summary=groups.map(g=>localizedBlockName(g.block.row+' '+g.block.section)+' × '+g.seats.length).join(', ');
-  setDialog(`<h2>${t('details')}</h2><p class="sum">${selected.size} ${t('seats')} · ${esc(summary)}</p>
+  setDialog(`<h2>${t('details')}</h2><p class="sum">${selected.size} ${t('seats')} · ${esc(summary)}</p>${acWarnText(groups)?`<p class="acwarn">${acWarnText(groups)}</p>`:''}
     <form id="reservationForm" novalidate>
       <div class="field"><label for="fName">${t('name')}</label><input id="fName" maxlength="80" autocomplete="name" required></div>
       <div class="field"><label for="fWa">${t('whatsapp')}</label><input id="fWa" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx" autocomplete="tel" required></div>
@@ -774,4 +778,5 @@ init();
 </script>
 </body>
 </html>
+ 
  
